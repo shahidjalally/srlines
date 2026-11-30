@@ -14,6 +14,7 @@ from voice_content import (
     VIDEO, VIDEO_EMBED, VIDEO_IMAGE, VIDEO_TITLE, VIDEO_UPLOAD_DATE,
 )
 from site_legacy import complete_public_site
+from search_content import ECOMMERCE, JHELUM, LOCAL, LOGIN, PAGES
 
 ROOT = Path(__file__).parent
 OPENAI_ADS_PIXEL = (
@@ -264,6 +265,9 @@ def build_voice():
     pbx = voice_hero("Flagship voice platform", "AI Calling Agent and AI-Enabled PBX System in Pakistan",
                      "Combine conversational AI, business telephony and wCRM in a phone system configured around your number, callers and staff.", voice_actions(demo="#demo"))
     pbx += demo_section() + voice_sections(PBX_SECTIONS) + voice_resources(PBX)
+    pbx += voice_sections([
+        ("AI-powered contact center in Pakistan", "Start by mapping inbound queues, staff hours and overflow, then decide which calls the AI can answer, when a live agent should take over and how follow-ups reach wCRM. Test transfers, reporting, consent and carrier capacity with your own call scenarios before rollout."),
+    ])
     pbx += faq(PBX_FAQS, "AI Calling Agent and PBX FAQs")
     write(PBX.lstrip("/"), shell(PBX.lstrip("/"), pbx_title, pbx_desc, pbx, "AI Calling & PBX",
                                  voice=True, faqs=PBX_FAQS, entities=(
@@ -303,6 +307,10 @@ AUDIENCES = {
 
 def wcrm_resources():
     guides = [
+        ("wCRM login and workspace access", "/" + LOGIN),
+        ("WhatsApp CRM for ecommerce", "/" + ECOMMERCE),
+        ("WhatsApp chatbot services for Jhelum", "/" + JHELUM),
+        ("WhatsApp reminder and routing guides", "https://blog.srlines.net/posts/whatsapp-appointment-reminders/"),
         ("WhatsApp Cloud API provider in Pakistan", "/best-whatsapp-api-provider-pakistan.html"),
         ("WhatsApp API plans", "/whatsapp-api-pricing-pakistan.html"),
         ("Compare WhatsApp API prices", "/whatsapp-api-price-comparison-pakistan.html"),
@@ -325,14 +333,35 @@ def wcrm_resources():
                             ("real-estate", "Real estate enquiries"))
     ]
     return ('<section class="section voice-resources"><h2>wCRM and WhatsApp resources</h2><ul>'
-            + "".join(f'<li><a href="{url}">{label}</a></li>' for label, url in guides)
+            + "".join(f"<li>{search_link(label, url)}</li>" for label, url in guides)
             + '</ul>' + "".join(city_guides) + '</section>')
 
 
 def build_commerce():
     app=hero('Branded mobile commerce','Your brand. Your app. Your complete commerce ecosystem.','Launch a mobile shopping experience with your own name, logo, products and identity—connected to Shopify and a web-based admin panel.','<div class="actions"><a class="button" href="https://play.google.com/store/apps/details?id=net.srlines.ecommerce" target="_blank" rel="noopener noreferrer">Try the Android app</a><a class="button secondary" href="https://ecommerce.srlines.net/" target="_blank" rel="noopener noreferrer">Explore the admin panel</a></div>')
     app += f'<section class="section product-infographic"><img src="/Ecommerce_App_Promotional_Banner_1200x600.png" alt="SRLINES branded ecommerce mobile application" width="1200" height="600" loading="lazy"></section><section class="section">'+cards([('Mobile shopping','A store in your customer’s pocket','Give customers a dedicated Android shopping experience under your own brand.'),('Store operations','Products & order management','Manage your catalogue and orders through the web-based backend.'),('Shopify connectivity','Connected store workflows','Connect the mobile app, backend and Shopify store with synchronized product and order workflows.'),('White-label option','Your identity, throughout','Choose a branded admin panel for a complete white-label commerce ecosystem.')])+f'</section><section class="section split tinted"><div><span class="eyebrow">Live demonstration</span><h2>Experience the complete setup.</h2><p>Explore mobile shopping, product and order management, the admin backend, Shopify connectivity and app-to-backend synchronization.</p><p>Demo store identifier: <strong>demo</strong></p><a class="text-link" href="/contact.html?service=shopify-mobile-app-demo">Request demo access →</a></div><div><h2>Built around your business.</h2><p>Your brand name, logo, product catalogue and visual identity. Add your own branding to the administration panel for a consistent experience across your commerce operations.</p><p>Contact our team for pricing, deployment details and next steps.</p></div></section><section class="cta"><h2>Your next storefront is in their hands.</h2><p>Tell us about your store and the experience you want to create.</p><a class="button light" href="{WHATSAPP}?text=INTERESTED%20in%20the%20Shopify%20Integrated%20Mobile%20App" target="_blank" rel="noopener noreferrer">I’m interested</a></section>'
+    app += voice_sections([
+        ("Mobile app integration with Shopify Plus", "For a Shopify Plus storefront, discovery covers your catalogue and order APIs, customer sign-in, checkout handoff and how the app should handle markets, discounts and fulfilment events. Confirm the required Shopify permissions and test the full order lifecycle before launch."),
+    ])
     write('products/shopify-mobile-app.html',shell('products/shopify-mobile-app.html','Shopify Integrated Mobile App','Launch your branded Android ecommerce app, Shopify connectivity and web admin panel, with optional white-label administration.',app, entities=(software('/products/shopify-mobile-app.html', 'Shopify Integrated Mobile App', 'Branded Android shopping app connected to Shopify.', genre='Android commerce software', image=DOMAIN + '/Ecommerce_App_Promotional_Banner_1200x600.png'),)))
+
+def search_link(label, url, css_class=""):
+    style = f' class="{css_class}"' if css_class else ""
+    external = ' target="_blank" rel="noopener noreferrer"' if url.startswith("https://") else ""
+    return f'<a href="{escape(url, quote=True)}"{style}{external}>{escape(label)}</a>'
+
+
+def build_search_landings():
+    for path, (title, description, sections, questions, links, subject) in PAGES.items():
+        actions = '<div class="actions">' + search_link(*links[0], css_class="button") + "</div>"
+        body = hero("SRLINES", escape(title), escape(description), actions)
+        body += voice_sections(sections)
+        body += faq(questions, "Frequently asked questions")
+        body += '<section class="section voice-resources"><h2>Related resources</h2><ul>'
+        body += "".join(f"<li>{search_link(label, url)}</li>" for label, url in links[1:])
+        body += "</ul></section>"
+        write(path, shell(path, title, description, body, faqs=questions, about=ref(subject)))
+
 
 def build():
     home = voice_hero("SRLINES business communication",
@@ -365,6 +394,7 @@ def build():
     <p>Explore <a href="/credentials.html">registration references and Meta credentials</a>, including SRLINES’ Meta Badged Partner and Meta Verified Technology Provider references.</p></div>
     <div><h2>Headquarters and official profiles</h2><p>{LOCATION}</p><p><a href="tel:{PHONE}">{UAN}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
     <p>{' · '.join(f'<a href="{url}" target="_blank" rel="noopener noreferrer">{label}</a>' for label, url in zip(("LinkedIn", "Facebook", "Instagram"), SOCIALS))}</p></div></section>'''
+    about += f'<section class="section"><h2>Work with our Sadiqabad team</h2><p><a href="/{LOCAL}">Find our software house and development services in Sadiqabad</a>.</p></section>'
     write('about.html',shell('about.html','About SRLINES','Learn how SRLINES approaches software, services, owned products and client delivery.',about))
 
     team=hero('Leadership & organisation','One vision. Three specialist teams.','Executive direction, technical leadership and dedicated managers keep every engagement connected—from business development to delivery and customer success.')
@@ -395,6 +425,7 @@ def build():
 
     build_voice()
     build_commerce()
+    build_search_landings()
     prod_cards=[]
     for slug,title,tag,kind,desc,url,cta in products:
         prod_cards.append((kind,title,desc,f'<a href="/products/{slug}.html">View details →</a>'))
