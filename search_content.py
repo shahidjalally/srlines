@@ -5,7 +5,47 @@ LOCAL = "services/software-house-sadiqabad.html"
 JHELUM = "whatsapp-chatbot-services-jhelum.html"
 ECOMMERCE = "whatsapp-crm-for-ecommerce.html"
 
+INBOX = "products/unified-inbox.html"
+WIDGET = "services/website-chat-widget.html"
+AUTOMOTIVE = "industries/automotive.html"
+
 PAGES = {
+    INBOX: (
+        "Unified Inbox for WhatsApp, Instagram and Messenger",
+        "Evaluate wCRM for managing WhatsApp, Instagram and Messenger conversations in one team inbox with lead capture and assignment.",
+        [
+            ("What a unified inbox gives managers", "Use one queue to see incoming customer chats, their owners and what still needs a reply. Preserve the source channel and conversation context when assigning work. Agree which teams and supervisors can view each inbox."),
+            ("From a course enquiry to an enrolment follow-up", "Capture the course, preferred intake and callback details with consent, route the enquiry to admissions and create a follow-up task. Keep a lead record that staff can update after a call or booking."),
+            ("How to compare inbox platforms", "Trial the same enquiry on WhatsApp, Instagram and Messenger. Test replies, duplicate contacts, manager visibility, role-based access and transfer to a specialist. Check channel permissions, pricing and data export on the plan you would buy."),
+        ],
+        [("Can one team reply to WhatsApp, Instagram and Messenger?", "An omnichannel inbox can connect these channels subject to account permissions and channel rules. Test connections and replies on each account before switching the team over.")],
+        [("Discuss a wCRM demo", "/contact.html?service=wcrm-demo"), ("Explore wCRM", "/products/wcrm.html"), ("WhatsApp lead assignment", "https://blog.srlines.net/posts/whatsapp-lead-assignment/")],
+        "/products/wcrm.html#software",
+    ),
+    WIDGET: (
+        "Website Chat Widget and Lead Capture Integration",
+        "Plan an embedded website chat widget, WhatsApp button or lead form connected to your team’s CRM.",
+        [
+            ("Choose an embedded chat widget or a WhatsApp button", "An embedded widget lets visitors message from the page. A WhatsApp button opens WhatsApp through a click-to-chat link. Choose based on where your team replies, what visitors need to install and how you handle after-hours enquiries."),
+            ("Add chat to your website", "Place the approved widget snippet in the site template or use your CMS integration. Check mobile layouts, keyboard controls, loading time and behavior if the script cannot load. Publish a contact fallback and review what data the widget sends before going live."),
+            ("Capture useful lead details", "Start with a clear request and only the fields needed for follow-up. Map the source page and campaign parameters into the CRM where consent and configuration allow. Use AI to suggest a summary or route, and let staff correct uncertain classifications."),
+        ],
+        [("Can a chatbot button send a visitor to a person?", "Configure a clear handoff to an agent and pass along the conversation context. Test both business-hours and after-hours behavior.")],
+        [("Discuss website chat integration", "/contact.html"), ("Unified team inbox", "/" + INBOX), ("Custom website development", "/services/website-development.html")],
+        "/#organization",
+    ),
+    AUTOMOTIVE: (
+        "WhatsApp for Dealerships and Automotive Aftersales",
+        "Plan WhatsApp booking, service reminders and workshop follow-up with CRM routing for dealerships and automotive service teams.",
+        [
+            ("Use WhatsApp from booking to vehicle pickup", "Route service enquiries by branch. Collect a service reason and preferred time, then confirm only after the booking system accepts it. Send a reminder from the confirmed job and route rescheduling replies to a service adviser."),
+            ("Try an AI-assisted dealership flow", "Ask whether a customer needs sales, a test drive, parts or service. Let the assistant collect basic context and hand over warranty, pricing and technical questions to staff. Keep personal and vehicle details proportionate to the task."),
+            ("Measure the aftersales pilot", "Test a missed reply, an unavailable slot, a cancelled appointment and a reminder retry. Track confirmations, changes completed by staff and time to first useful reply. Keep service notifications and marketing offers on separate permission rules."),
+        ],
+        [("Can WhatsApp remind drivers about automotive service appointments?", "Yes. An opted-in customer can receive an eligible reminder from a confirmed workshop booking. Use an appropriate approved template where required and route cancellation or rescheduling to the workshop team.")],
+        [("Discuss an automotive workflow", "/contact.html?service=wcrm-demo"), ("Appointment and service reminder guide", "https://blog.srlines.net/posts/whatsapp-appointment-reminders/"), ("Unified team inbox", "/" + INBOX)],
+        "/products/wcrm.html#software",
+    ),
     LOGIN: (
         "wCRM Login and Workspace Access",
         "Open the official SRLINES wCRM portal and find the right next step if you need an invitation or help signing in.",
@@ -58,6 +98,7 @@ PAGES = {
             ("What a WhatsApp ecommerce CRM connects", "A store event starts an agreed workflow, the messaging platform sends an eligible update, and the shared inbox gives staff the order context when the customer replies. Shopify, WooCommerce and a custom storefront can have different event and permission requirements."),
             ("Recover a cart after checkout starts", "Use a checkout event tied to a known, opted-in customer. Wait for a defined period, check whether the order completed, and suppress the reminder if it did. Deduplicate retries and add an opt-out route. Use the appropriate approved template when required."),
             ("Handle order changes and replies", "Separate order confirmations, dispatch notices and support conversations from promotions. Route address corrections and payment problems to staff with an order reference. Keep payment details out of chat and direct customers to your normal checkout."),
+            ("Confirm cash on delivery and handle returns", "For a Pakistan COD store, show the final payable amount, shipping window and return terms before dispatch. Confirm the order and address with the opted-in buyer and give staff a clear queue for exceptions. Record the return reference and status in the store rather than asking customers to repeat their story."),
             ("Pilot before scaling", "Test order completion before reminder time, two devices on the same account, repeat events and customer replies. Compare completed orders with a holdout group and review opt-outs alongside recovered revenue."),
         ],
         [

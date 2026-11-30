@@ -14,7 +14,7 @@ from voice_content import (
     VIDEO, VIDEO_EMBED, VIDEO_IMAGE, VIDEO_TITLE, VIDEO_UPLOAD_DATE,
 )
 from site_legacy import complete_public_site
-from search_content import ECOMMERCE, JHELUM, LOCAL, LOGIN, PAGES
+from search_content import AUTOMOTIVE, ECOMMERCE, INBOX, JHELUM, LOCAL, LOGIN, PAGES, WIDGET
 
 ROOT = Path(__file__).parent
 OPENAI_ADS_PIXEL = (
@@ -307,6 +307,9 @@ AUDIENCES = {
 
 def wcrm_resources():
     guides = [
+        ("Unified inbox for WhatsApp, Instagram and Messenger", "/" + INBOX),
+        ("Website chat widget and lead capture", "/" + WIDGET),
+        ("WhatsApp for dealerships and automotive aftersales", "/" + AUTOMOTIVE),
         ("wCRM login and workspace access", "/" + LOGIN),
         ("WhatsApp CRM for ecommerce", "/" + ECOMMERCE),
         ("WhatsApp chatbot services for Jhelum", "/" + JHELUM),

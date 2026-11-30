@@ -5,7 +5,7 @@ import re
 
 from site_identity import DOMAIN, FLAGSHIP, PBX, UAN, page_schema, schema_json
 from voice_content import AGENT, HOSPITAL, LANDINGS, PRICING, RECEPTION, RESTAURANT
-from search_content import ECOMMERCE, JHELUM, LOCAL, LOGIN
+from search_content import AUTOMOTIVE, ECOMMERCE, INBOX, JHELUM, LOCAL, LOGIN, WIDGET
 
 
 JSON_LD = re.compile(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', re.S)
@@ -135,6 +135,9 @@ Sitemap: {DOMAIN}/sitemap.xml
 - [AI Receptionist]({DOMAIN}{RECEPTION})
 - [AI PBX plans, setup fees and usage charges]({DOMAIN}{PRICING})
 - [wCRM]({DOMAIN}/products/wcrm.html)
+- [Unified inbox]({DOMAIN}/{INBOX})
+- [Website chat and lead capture]({DOMAIN}/{WIDGET})
+- [WhatsApp for automotive aftersales]({DOMAIN}/{AUTOMOTIVE})
 - [wCRM workspace access]({DOMAIN}/{LOGIN})
 - [Software development in Sadiqabad]({DOMAIN}/{LOCAL})
 - [WhatsApp chatbots for Jhelum businesses]({DOMAIN}/{JHELUM})
