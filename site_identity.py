@@ -9,6 +9,14 @@ PHONE = "+923111101966"
 WHATSAPP = "https://wa.me/" + PHONE.lstrip("+")
 LOCATION = "Umer Town, Sadiqabad, District Rahim Yar Khan, Punjab, Pakistan 64350"
 PBX = "/products/srlines-pbx.html"
+AGENTIC_COMMERCE = "/products/wcrm-agentic-commerce.html"
+AGENTIC_NAME = "wCRM Agentic Commerce"
+AGENTIC_PLAN = "https://crm.srlines.net/v2/agentic-commerce"
+AGENTIC_DESCRIPTION = (
+    "wCRM Agentic Commerce is a performance-based WhatsApp sales and support solution "
+    "for Shopify merchants in Pakistan. It helps shoppers browse products, place and track "
+    "orders, and get help through an AI sales assistant."
+)
 FLAGSHIP = "SRLINES AI Calling Agent & AI-Enabled PBX"
 DESCRIPTION = "SRLINES provides AI calling agents, AI-enabled business telephony and wCRM integration for businesses in Pakistan."
 SOCIALS = [
@@ -52,7 +60,7 @@ def company_graph():
              itemListElement=[
                  {"@type": "ListItem", "position": i, "item": ref(path)}
                  for i, path in enumerate((
-                     PBX + "#software", "/products/wcrm.html#software",
+                     PBX + "#software", AGENTIC_COMMERCE + "#software", "/products/wcrm.html#software",
                      "/products/shopify-mobile-app.html#software",
                  ), 1)
              ]),
@@ -66,6 +74,9 @@ def page_schema(path, title, description, crumb=None, *, entities=(), faqs=(), a
                 publisher=ref("/#organization"), inLanguage="en",
                 about=about or ref(PBX + "#software" if path == "/" else "/#organization"))
     graph = company_graph() + [page, *entities, *media]
+    if path in {"/", "/products/index.html"}:
+        graph.append(agentic_commerce_entity())
+        page["mentions"] = ref(AGENTIC_COMMERCE + "#software")
     if media:
         page["video"] = [{"@id": asset["@id"]} for asset in media]
     if entities:
@@ -103,3 +114,13 @@ def service(path, name, description, **fields):
     return node("Service", path + "#service", name=name, description=description,
                 url=DOMAIN + path, provider=ref("/#organization"), areaServed="Pakistan",
                 serviceType=name, **fields)
+
+
+def agentic_commerce_entity():
+    return software(
+        AGENTIC_COMMERCE, AGENTIC_NAME, AGENTIC_DESCRIPTION,
+        genre="WhatsApp commerce software for Shopify",
+        spatialCoverage={"@type": "Country", "name": "Pakistan"},
+        isPartOf=ref("/products/wcrm.html#software"),
+        sameAs=AGENTIC_PLAN,
+    )

@@ -71,3 +71,9 @@ footer .brand-light img{width:100%;height:auto}
 .pbx-plan-table tbody tr:nth-child(odd) {background: #edf4fa}
 .pbx-rate-notes {margin-top: .35rem; font-size: .9rem}
 .pbx-rate-notes p {margin: 0}
+
+@media (min-width: 900px) {
+  .flagship-section .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

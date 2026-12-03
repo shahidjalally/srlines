@@ -3,8 +3,9 @@
 from pathlib import Path
 from html import escape
 from site_identity import (
+    AGENTIC_COMMERCE, AGENTIC_DESCRIPTION, AGENTIC_NAME, AGENTIC_PLAN,
     DESCRIPTION, DOMAIN, EMAIL, FLAGSHIP, LEGAL_NAME, LOCATION, PBX, PHONE, SOCIALS,
-    UAN, WHATSAPP, node, page_schema, ref, service, software,
+    UAN, WHATSAPP, agentic_commerce_entity, node, page_schema, ref, service, software,
 )
 from voice_content import (
     AGENT, CONSULT, HOSPITAL, LANDINGS, PBX_EXTRA_MINUTE_USD,
@@ -26,10 +27,18 @@ OPENAI_ADS_PIXEL = (
     'oaiq("init",{pixelId:"Gdnu5euNH4BuKr7TaBQfL3",debug:true});</script>'
 )
 
+AGENTIC_VIDEO = "https://youtu.be/Xoz-wWUY7Pg?si=m_UfRqbW4FAIkA2R"
+AGENTIC_VIDEO_EMBED = "https://www.youtube-nocookie.com/embed/Xoz-wWUY7Pg"
+AGENTIC_PRICING = (
+    "SRLINES charges no fixed monthly fee for Agentic Commerce. The plan is "
+    "performance-based, so you pay SRLINES when you sell. See the plan for current terms."
+)
+
+
 NAV = {
     "Company": [("About SRLINES", "/about.html"), ("Team & Organogram", "/team.html"), ("Credentials & Partnerships", "/credentials.html"), ("Contact", "/contact.html")],
     "Services": [("Services overview", "/services/index.html"), ("Website development", "/services/website-development.html"), ("Web applications", "/services/web-application-development.html"), ("Mobile applications", "/services/mobile-application-development.html"), ("Digital advertising", "/services/digital-advertising.html"), ("NTN consultancy", "/services/ntn-consultancy.html"), ("Meta verification", "/services/meta-verification.html"), ("n8n deployment", "/services/n8n-installation.html"), ("n8n automation", "/services/n8n-workflows.html")],
-    "Products": [("Products overview", "/products/index.html"), ("wCRM", "/products/wcrm.html"), ("Shopify Integrated Mobile App", "/products/shopify-mobile-app.html"), ("AI Calling Agent", AGENT), ("AI Receptionist", RECEPTION), ("AI PBX Pricing", PRICING), ("Mobile app", "/products/wcrm-mobile.html"), ("Shopify app", "/products/wcrm-shopify.html"), ("n8n node", "/products/wcrm-n8n.html"), ("WooCommerce plugin", "/products/wcrm-woocommerce.html"), ("Bitrix24 app", "/products/wcrm-bitrix24.html")],
+    "Products": [("Products overview", "/products/index.html"), (AGENTIC_NAME, AGENTIC_COMMERCE), ("wCRM", "/products/wcrm.html"), ("Shopify Integrated Mobile App", "/products/shopify-mobile-app.html"), ("AI Calling Agent", AGENT), ("AI Receptionist", RECEPTION), ("AI PBX Pricing", PRICING), ("Mobile app", "/products/wcrm-mobile.html"), ("Shopify app", "/products/wcrm-shopify.html"), ("n8n node", "/products/wcrm-n8n.html"), ("WooCommerce plugin", "/products/wcrm-woocommerce.html"), ("Bitrix24 app", "/products/wcrm-bitrix24.html")],
     "Portfolio": [("Client projects", "/portfolio/index.html"), ("SignSyncer", "/portfolio/signsyncer.html"), ("FormSyncer", "/portfolio/formsyncer.html"), ("Whatsell", "/portfolio/whatsell.html")],
     "Industries": [("Restaurants", RESTAURANT), ("Hospitals & clinics", HOSPITAL), ("Schools & colleges", SCHOOL), ("Real estate", "/industries/real-estate.html"), ("Ecommerce", "/industries/ecommerce.html"), ("Internet service providers", "/industries/isp.html"), ("Professional services", "/industries/professional-services.html"), ("Healthcare", "/industries/healthcare.html"), ("Hospitality", "/industries/hospitality.html"), ("Recruitment", "/industries/recruitment.html")],
 }
@@ -158,9 +167,55 @@ def voice_resources(current=None):
     ) + '</ul></section>'
 
 
+def agentic_demo():
+    return (
+        f'<iframe class="voice-video" src="{AGENTIC_VIDEO_EMBED}" '
+        f'title="{AGENTIC_NAME} demo" width="560" height="315" loading="lazy" '
+        'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
+        f'<p><a href="{AGENTIC_VIDEO}" target="_blank" rel="noopener noreferrer">Watch the demo on YouTube</a></p>'
+    )
+
+
+def build_agentic_commerce():
+    questions = [
+        ("What is wCRM Agentic Commerce?", AGENTIC_DESCRIPTION),
+        ("How much is the monthly fee for Agentic Commerce?", AGENTIC_PRICING),
+        ("Who is wCRM Agentic Commerce for?",
+         "The plan is designed for Shopify merchants in Pakistan who want to sell and support customers on WhatsApp."),
+    ]
+    body = hero(
+        "SRLINES sub-flagship product", AGENTIC_NAME, AGENTIC_DESCRIPTION,
+        f'<div class="actions"><a class="button" href="{AGENTIC_PLAN}" target="_blank" rel="noopener noreferrer">View the Agentic Commerce plan</a></div>',
+    )
+    body += f"""
+    <section class="section split tinted">
+      <div>
+        <h2>Sell and support customers on WhatsApp</h2>
+        <ul class="checks">
+          <li>Help shoppers find products with an AI sales assistant.</li>
+          <li>Take orders through WhatsApp.</li>
+          <li>Let shoppers track their orders and get customer support.</li>
+        </ul>
+        <p>{AGENTIC_PRICING}</p>
+        <p><a href="/products/wcrm.html">Explore the wCRM platform</a></p>
+      </div>
+      <div><h2>Watch the Agentic Commerce demo</h2>{agentic_demo()}</div>
+    </section>
+    """
+    body += faq(questions, "wCRM Agentic Commerce FAQs")
+    path = AGENTIC_COMMERCE.lstrip("/")
+    write(path, shell(path, f"{AGENTIC_NAME} for Shopify in Pakistan", AGENTIC_DESCRIPTION,
+                      body, AGENTIC_NAME, entities=(agentic_commerce_entity(),),
+                      faqs=questions, about=ref(AGENTIC_COMMERCE + "#software")))
+
+
 def flagship_section():
     return f'''<section class="section flagship-section"><div class="section-title"><h2>SRLINES products</h2></div>
     <div class="cards"><article><h3>{escape(FLAGSHIP)}</h3><p>Conversational voice workflows, SIP telephony, routing and wCRM integration.</p><a href="{PBX}">Explore the flagship platform</a></article>
+    <article><span class="eyebrow">Sub-flagship product</span><h3>{AGENTIC_NAME}</h3>
+    <p>{AGENTIC_DESCRIPTION}</p><p>{AGENTIC_PRICING}</p>
+    <p><a href="{AGENTIC_COMMERCE}">Explore {AGENTIC_NAME}</a></p>
+    <p><a href="{AGENTIC_PLAN}" target="_blank" rel="noopener noreferrer">View the Agentic Commerce plan</a></p>{agentic_demo()}</article>
     <article><h3>wCRM</h3><p>Manage omnichannel conversations, sales pipelines and automation.</p><a href="/products/wcrm.html">Explore wCRM</a></article>
     <article><h3>Shopify-integrated mobile app</h3><p>Launch a branded Android shopping app connected to your store.</p><a href="/products/shopify-mobile-app.html">Explore mobile commerce</a></article></div></section>'''
 
@@ -388,7 +443,7 @@ def build():
     <section class="cta"><span class="eyebrow">Have a software or integration brief?</span><h2>Turn it into a practical delivery plan.</h2><p>Tell us the business problem, current systems and target outcome. We will reply with relevant questions and the next step.</p><a class="button light" href="/contact.html">Discuss your project</a></section>'''
     home += '<section class="section"><h2>Explore automation guides</h2><p><a href="https://blog.srlines.net/" target="_blank" rel="noopener noreferrer">Read the SRLINES blog</a> for customer communication, WhatsApp and business automation guides.</p></section>'
     write('index.html', shell('index.html', 'AI Calling Agent & AI-Enabled PBX Pakistan',
-          'Automate business calls with SRLINES AI Calling Agents and AI-enabled PBX in Pakistan. Explore AI reception, IVR, recording, UAN and wCRM integration.',
+          'Automate business calls with SRLINES AI Calling Agents and AI-enabled PBX in Pakistan. Explore AI reception, IVR and wCRM Agentic Commerce for Shopify.',
           home, voice=True, faqs=home_faqs, media=demo_media()))
 
     about=hero('Ideas to Impact','Technology with purpose. Delivery with precision.','SRLINES SOFTWARE HOUSE (SMC-PRIVATE) LIMITED works with business owners, agencies and operational teams in Pakistan and international markets.')+'''<section class="section split"><div><h2>What we do</h2><p>We translate business processes into websites, applications, connected workflows and measured digital operations. Our flagship platform is <a href="/products/srlines-pbx.html">SRLINES AI Calling Agent &amp; AI-Enabled PBX</a>, integrated with wCRM. Our other products include branded Shopify mobile commerce. We combine product expertise with bespoke software delivery to help your business operate with confidence.</p></div><div><h2>How we work</h2><ul class="checks"><li>Clarify the problem, users and constraints</li><li>Define scope, access and acceptance criteria</li><li>Build and review in practical stages</li><li>Document launch, ownership and next steps</li></ul></div></section>'''
@@ -428,6 +483,7 @@ def build():
 
     build_voice()
     build_commerce()
+    build_agentic_commerce()
     build_search_landings()
     prod_cards=[]
     for slug,title,tag,kind,desc,url,cta in products:
@@ -435,12 +491,13 @@ def build():
         body=hero('wCRM ecosystem · '+kind,title,tag,f'<div class="actions"><a class="button" href="{url}" target="_blank" rel="noopener noreferrer">{cta}</a><a class="button secondary" href="/contact.html">Request a Demo</a></div>')
         body+=f'''<section class="section split"><div><span class="eyebrow">Position in the ecosystem</span><h2>A connected part of your customer workflow.</h2><p>{desc}</p><p>This page describes the <strong>{kind.lower()}</strong> within the company-owned wCRM ecosystem.</p></div><div><h2>Plan the right setup</h2><ul class="checks"><li>Confirm the operational use case</li><li>Review required platform accounts and permissions</li><li>Map customer consent and data responsibilities</li><li>Agree onboarding or integration support</li></ul></div></section><section class="cta"><h2>See whether this fits your workflow.</h2><a class="button light" href="{url}" target="_blank" rel="noopener noreferrer">{cta}</a></section>'''
         if slug == "wcrm":
+            body += f'<section class="section"><h2>Sell through WhatsApp with Shopify</h2><p><a href="{AGENTIC_COMMERCE}">Explore {AGENTIC_NAME}</a> for WhatsApp sales, order tracking and customer support.</p></section>'
             body += '<section class="section"><h2>Connect voice calls with wCRM</h2><p>Explore how the <a href="/products/srlines-pbx.html">AI Calling Agent and AI-enabled PBX</a> can route calls and link agreed call activity with customer workflows.</p></section>' + wcrm_resources()
         fields = {"genre": "Android business software"} if slug == "wcrm-mobile" else {}
         write(f'products/{slug}.html', shell(f'products/{slug}.html', title, desc, body, title,
               entities=(software(f'/products/{slug}.html', title, desc, **fields),)))
-    overview=hero('SRLINES product portfolio','Connected communications. Branded commerce. Smarter operations.','Explore our flagship AI Calling Agent and AI-enabled PBX, the wCRM ecosystem and branded mobile commerce.')+flagship_section()+'<section class="section">'+cards(prod_cards)+'</section>'
-    write('products/index.html',shell('products/index.html','Products & wCRM Ecosystem','Compare SRLINES AI Calling Agent and AI-enabled PBX, wCRM, Shopify mobile commerce and business integrations.',overview,'Products'))
+    overview=hero('SRLINES product portfolio','Connected communications. Branded commerce. Smarter operations.','Explore our flagship AI Calling Agent and AI-enabled PBX, wCRM Agentic Commerce for Shopify in Pakistan, the wCRM ecosystem and branded mobile commerce.')+flagship_section()+'<section class="section">'+cards(prod_cards)+'</section>'
+    write('products/index.html',shell('products/index.html','Products & wCRM Ecosystem','Compare SRLINES AI Calling Agent and AI-enabled PBX, wCRM Agentic Commerce for Shopify, branded mobile apps and business integrations.',overview,'Products'))
 
     p_cards=[]
     for slug,title,tag,desc,cat in portfolio:
