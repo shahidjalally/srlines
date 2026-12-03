@@ -3,7 +3,7 @@ from html import escape, unescape
 import json
 import re
 
-from site_identity import DOMAIN, FLAGSHIP, PBX, UAN, page_schema, schema_json
+from site_identity import AGENTIC_COMMERCE, AGENTIC_NAME, DOMAIN, FLAGSHIP, PBX, UAN, page_schema, schema_json
 from voice_content import AGENT, HOSPITAL, LANDINGS, PRICING, RECEPTION, RESTAURANT
 from search_content import AUTOMOTIVE, ECOMMERCE, INBOX, JHELUM, LOCAL, LOGIN, WIDGET
 
@@ -113,10 +113,10 @@ def complete_public_site(root, write):
         if '<body data-path=' not in html:
             write(relative, update_legacy(html, path))
     write("sitemap.xml", sitemap(public))
-    write("ai-sitemap.xml", sitemap(["/", PBX, *LANDINGS, PRICING, "/" + JHELUM, "/" + ECOMMERCE]))
+    write("ai-sitemap.xml", sitemap(["/", PBX, AGENTIC_COMMERCE, *LANDINGS, PRICING, "/" + JHELUM, "/" + ECOMMERCE]))
     write("product-sitemap.xml", sitemap(path for path in public if path in LANDINGS or path == PRICING or
                                         path.startswith("/products/")))
-    entities = ["/", "/about.html", "/contact.html", "/credentials.html", PBX]
+    entities = ["/", "/about.html", "/contact.html", "/credentials.html", PBX, AGENTIC_COMMERCE]
     for name in ("entity-sitemap.xml", "llm-sitemap.xml"):
         write(name, sitemap(entities))
     write("robots.txt", f"""# Search and training crawlers have separate purposes.
@@ -131,6 +131,7 @@ Sitemap: {DOMAIN}/sitemap.xml
 > {FLAGSHIP} is a wCRM-integrated business communication platform in Pakistan.
 
 - [Flagship platform and demo]({DOMAIN}{PBX})
+- [{AGENTIC_NAME} for Shopify merchants in Pakistan]({DOMAIN}{AGENTIC_COMMERCE})
 - [AI Calling Agent]({DOMAIN}{AGENT})
 - [AI Receptionist]({DOMAIN}{RECEPTION})
 - [AI PBX plans, setup fees and usage charges]({DOMAIN}{PRICING})
