@@ -6,6 +6,8 @@ author: SRLINES
 draft: true
 ---
 
+For answering incoming calls, [SRLINES AI Receptionist](https://srlines.net/ai-pbx-pricing-pakistan.html#inbound) starts at PKR 2,160 for 200 AI minutes per prepaid 30 days. Standard setup and SRLINES inbound airtime cost PKR 0 under current terms. AI time is metered. Choose combined Cloud PBX for outbound calling.
+
 ## Build a monthly estimate
 
 Start with the subscription and included usage. Add AI overage, carrier minutes and recurring charges for numbers, trunks, recording storage or support where applicable. Ask which taxes apply, what currency each line uses, and the basis and timing for currency conversions.

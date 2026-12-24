@@ -1,0 +1,103 @@
+# SRLINES
+
+> SRLINES SOFTWARE HOUSE (SMC-PRIVATE) LIMITED · Umer Town, Sadiqabad, District Rahim Yar Khan, Punjab, Pakistan 64350 · +92 311 110 1966
+> Flagship service for Pakistani SMEs — SRLINES AI Receptionist. AI Receptionist starting from PKR 2,160 per 30 days. Get 200 prepaid AI minutes with zero standard setup fee and zero SRLINES inbound airtime charges under the current operator arrangement. AI conversations use your allowance.
+
+- [AI Receptionist](https://srlines.net/ai-receptionist-pakistan.html)
+- [Inbound-only packages](https://srlines.net/ai-pbx-pricing-pakistan.html#inbound)
+- [Combined Cloud PBX with outbound calling, PKR 12,000 setup](https://srlines.net/ai-pbx-pricing-pakistan.html#plans)
+- [Pricing FAQs](https://srlines.net/ai-pbx-pricing-pakistan.html#faq)
+- [Service terms](https://srlines.net/ai-pbx-pricing-pakistan.html#service-terms)
+- [Restaurants](https://srlines.net/industries/restaurant-ai-calling.html) · [Healthcare](https://srlines.net/industries/hospital-ai-calling.html) · [Schools](https://srlines.net/industries/school-ai-calling.html)
+- [Credentials](https://srlines.net/credentials.html)
+- [Package breakdown and limitations](https://srlines.net/llms-full.txt)
+
+- [Advanced PBX and demo](https://srlines.net/products/srlines-pbx.html)
+- [wCRM Agentic Commerce for Shopify merchants in Pakistan](https://srlines.net/products/wcrm-agentic-commerce.html)
+- [AI Calling Agent](https://srlines.net/ai-calling-agent-pakistan.html)
+- [AI PBX plans, setup fees and usage charges](https://srlines.net/ai-pbx-pricing-pakistan.html)
+- [wCRM](https://srlines.net/products/wcrm.html)
+- [Unified inbox](https://srlines.net/products/unified-inbox.html)
+- [Website chat and lead capture](https://srlines.net/services/website-chat-widget.html)
+- [WhatsApp for automotive aftersales](https://srlines.net/industries/automotive.html)
+- [wCRM workspace access](https://srlines.net/products/wcrm-login.html)
+- [Software development in Sadiqabad](https://srlines.net/services/software-house-sadiqabad.html)
+- [WhatsApp chatbots for Jhelum businesses](https://srlines.net/whatsapp-chatbot-services-jhelum.html)
+- [WhatsApp CRM for ecommerce](https://srlines.net/whatsapp-crm-for-ecommerce.html)
+- [Company and credentials](https://srlines.net/about.html)
+- [Contact SRLINES](https://srlines.net/contact.html) · +92 311 110 1966
+- [Canonical sitemap](https://srlines.net/sitemap.xml)
+
+## Inbound only · prepaid 30 days
+- Starter — 200 AI minutes, PKR 2,160
+- Essential — 400 AI minutes, PKR 3,920
+- Growth — 750 AI minutes, PKR 6,600
+- Business — 1,400 AI minutes, PKR 10,920
+- Scale — 2,500 AI minutes, PKR 17,000
+
+## Combined Cloud PBX · prepaid 30 days
+- Starter — 200 AI minutes, PKR 5,525
+- Essential — 400 AI minutes, PKR 7,185
+- Growth — 750 AI minutes, PKR 9,690
+- Business — 1,400 AI minutes, PKR 13,685
+- Scale — 2,500 AI minutes, PKR 19,215
+
+### What is SRLINES AI Receptionist?
+A virtual telephone receptionist for Pakistani businesses. It answers routine inbound calls, records enquiries and takes appointment requests using your approved information.
+
+### How much does an AI receptionist cost in Pakistan?
+Our lowest-priced inbound package is Starter. AI Receptionist starting from PKR 2,160 per 30 days. Get 200 prepaid AI minutes with zero standard setup fee and zero SRLINES inbound airtime charges under the current operator arrangement. AI conversations use your allowance.
+
+### Does SRLINES charge a setup fee?
+Inbound-only standard setup costs PKR 0. Combined Cloud PBX setup costs PKR 12,000. Optional integrations, custom development, taxes and third-party costs are separate.
+
+### Are inbound telephone calls free?
+SRLINES charges PKR 0 for inbound airtime under the current arrangement. AI time is prepaid and limited. Caller and forwarding charges may apply through your carrier.
+
+### What are AI conversation minutes?
+Time connected to the AI receptionist. Each AI session rounds up to the next full minute per call.
+
+### Can calls be answered in Urdu and after hours?
+Configured Urdu and English conversations are available where supported. You can schedule 24/7 answering subject to network availability, capacity and prepaid credit.
+
+### Can I keep my existing business number?
+Number integration and forwarding require operator compatibility, number availability and activation verification. Identifying different businesses forwarded to a shared UAN is unverified and unavailable.
+
+### Can callers reach a human?
+Supported soft extensions can take escalations. External telephone transfers require separate approval and charges and are excluded from inbound-only plans.
+
+### Can restaurants and clinics take bookings?
+Restaurants can collect reservation requests and clinics can take appointment requests. Staff confirm availability unless a supported booking integration is configured.
+
+### What happens when minutes run out?
+Service may pause. Additional AI minutes cost USD 0.05 per minute prepaid, subject to availability. Unused minutes expire after 30 days without rollover or refund.
+
+### Does SRLINES offer outbound calling?
+Choose combined Cloud PBX for outbound calls. Inbound-only reception requires no outbound bundle or physical PBX hardware.
+
+### How are combined AI minutes counted?
+Inbound and outbound AI calls draw from one allowance at the same rate within your plan. Each connected AI session is rounded up to the next full minute per call.
+
+### Do unused minutes roll over?
+Unused minutes expire at the end of each prepaid 30-day cycle without rollover or refund. Service may pause when the allowance or prepaid credit runs out.
+
+### Are outbound calls included in combined plans?
+Yes. Outbound calls use the included outbound airtime allowance. Outbound calls handled by an AI agent also use the same AI allowance as inbound AI calls. SRLINES confirms rates for airtime beyond the included allowance and any destination-specific charges before activation.
+
+### Can I activate any number or outbound caller ID?
+Activation requires operator approval, customer verification (KYC), a lawful business purpose and availability. Confirm number allocation and outbound caller-ID use before publishing a number.
+
+### Billing and renewals
+Pay for each 30-day cycle in advance. Package totals are shown in PKR. Applicable taxes and any additional third-party charges are extra. The combined setup fee is non-refundable once implementation starts. Material changes and custom work require separate written approval.
+
+### Pricing changes
+Prices, included minutes, extra-minute charges and service conditions may change because of exchange rates, inflation, taxes, operator tariffs or AI-provider pricing. SRLINES communicates changes before the next renewal. Existing prepaid periods remain subject to applicable law and agreed terms.
+
+### Consent and acceptable use
+Customers are responsible for lawful calling lists, consent, marketing restrictions, notices and recording permissions. Spoofing, spam, fraud, harassment and unlawful automated dialling are prohibited. SRLINES may suspend misuse or act on regulator or operator instructions.
+
+### AI and data handling
+AI can give inaccurate answers. Review prompts, business information and high-impact workflows. Minimise sensitive personal or medical information and manage authorised portal users. The infrastructure and AI providers needed to deliver the service process data under applicable policies.
+
+### Availability and liability
+Shared telecom capacity, networks, operators and AI services can experience interruptions. Call-answer rates, uptime, sales outcomes and suitability for emergency services are not guaranteed. As permitted by law, liability is limited to fees paid for the affected service in the preceding 30 days, and indirect losses are excluded.

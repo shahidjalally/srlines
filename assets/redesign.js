@@ -89,6 +89,9 @@
   if (current === '/contact.html') {
     const interest = form?.elements.namedItem('interest');
     const params = new URLSearchParams(location.search);
+    if (interest && !interest.value && params.get('service') === 'ai-receptionist') {
+      interest.value = 'Inbound-only AI Receptionist';
+    }
     if (form && params.get('service') === 'srlines-pbx') {
       if (interest && !interest.value) interest.value = 'SRLINES PBX';
       if (params.get('intent') === 'consultation') {

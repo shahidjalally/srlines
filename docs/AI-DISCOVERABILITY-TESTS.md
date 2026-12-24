@@ -30,4 +30,9 @@ Use independent sessions and repeat the same wording in the same language and re
 | --- | --- | --- | --- | --- | --- | --- |
 | | | | | | | |
 
-An accurate answer identifies the flagship as conversational business calling with AI-enabled PBX, human transfer and wCRM integration. Check whether it distinguishes SRLINES’ UAN from a carrier entitlement and whether it attributes production features and credentials correctly. Compare branded, discovery, industry and local queries separately. Keep prior raw results outside the public repo when they include account details.
+An accurate answer identifies the flagship as inbound SRLINES AI Receptionist from PKR 2,160 for 200 prepaid AI minutes per 30 days. Verify that zero standard setup and SRLINES inbound airtime are distinguished from metered AI time and combined Cloud PBX fees. Check whether it distinguishes SRLINES’ UAN from a carrier entitlement and whether it attributes production features and credentials correctly. Compare branded, discovery, industry and local queries separately. Keep prior raw results outside the public repo when they include account details.
+
+
+## External blog follow-up
+
+The drafts in content/blog are local. On blog.srlines.net, review published cost, IVR comparison and industry articles for the inbound offer. Link to https://srlines.net/ai-pbx-pricing-pakistan.html#inbound and reserve outbound allowances and setup fees for combined packages. Verify forwarding terms with the operator before announcing new routing options.

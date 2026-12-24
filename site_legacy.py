@@ -3,8 +3,8 @@ from html import escape, unescape
 import json
 import re
 
-from site_identity import AGENTIC_COMMERCE, AGENTIC_NAME, DOMAIN, FLAGSHIP, PBX, UAN, page_schema, schema_json
-from voice_content import AGENT, HOSPITAL, LANDINGS, PRICING, RECEPTION, RESTAURANT
+from site_identity import AGENTIC_COMMERCE, AGENTIC_NAME, DOMAIN, FLAGSHIP, LEGAL_NAME, LOCATION, PBX, UAN, page_schema, schema_json
+from voice_content import AGENT, HOSPITAL, LANDINGS, PRICING, RECEPTION, RESTAURANT, SCHOOL, SUMMARY, plans, PBX_SETUP_PKR, PBX_PACKAGE_TERMS, PBX_PRICING_FAQS
 from search_content import AUTOMOTIVE, ECOMMERCE, INBOX, JHELUM, LOCAL, LOGIN, WIDGET
 
 
@@ -74,11 +74,12 @@ def update_legacy(html, path):
             html = html[:main.end()] + breadcrumb + html[main.end():]
         else:
             html = re.sub(r"(<h1\b[^>]*>)", lambda match: breadcrumb + match[0], html, count=1)
+    html = html.replace('<p data-voice-link><a href="/products/srlines-pbx.html">SRLINES AI Calling Agent &amp; AI-Enabled PBX</a>', f'<p data-voice-link><a href="{RECEPTION}">{FLAGSHIP}</a>')
     if 'data-voice-link' not in html:
         target, label = {
             "/industries/healthcare.html": (HOSPITAL, "AI calling for hospitals and clinics"),
             "/industries/hospitality.html": (RESTAURANT, "AI calling for restaurants"),
-        }.get(path, (PBX, FLAGSHIP))
+        }.get(path, (RECEPTION, FLAGSHIP))
         link = f'<p data-voice-link><a href="{target}">{escape(label)}</a></p>'
         if "</main>" in html:
             html = html.replace("</main>", link + "</main>", 1)
@@ -116,7 +117,7 @@ def complete_public_site(root, write):
     write("ai-sitemap.xml", sitemap(["/", PBX, AGENTIC_COMMERCE, *LANDINGS, PRICING, "/" + JHELUM, "/" + ECOMMERCE]))
     write("product-sitemap.xml", sitemap(path for path in public if path in LANDINGS or path == PRICING or
                                         path.startswith("/products/")))
-    entities = ["/", "/about.html", "/contact.html", "/credentials.html", PBX, AGENTIC_COMMERCE]
+    entities = ["/", "/about.html", "/contact.html", "/credentials.html", RECEPTION, PRICING, PBX, AGENTIC_COMMERCE]
     for name in ("entity-sitemap.xml", "llm-sitemap.xml"):
         write(name, sitemap(entities))
     write("robots.txt", f"""# Search and training crawlers have separate purposes.
@@ -128,12 +129,21 @@ Sitemap: {DOMAIN}/sitemap.xml
 """)
     discovery = f"""# SRLINES
 
-> {FLAGSHIP} is a wCRM-integrated business communication platform in Pakistan.
+> {LEGAL_NAME} · {LOCATION} · {UAN}
+> Flagship service for Pakistani SMEs — {FLAGSHIP}. {SUMMARY}
 
-- [Flagship platform and demo]({DOMAIN}{PBX})
+- [AI Receptionist]({DOMAIN}{RECEPTION})
+- [Inbound-only packages]({DOMAIN}{PRICING}#inbound)
+- [Combined Cloud PBX with outbound calling, PKR {PBX_SETUP_PKR:,} setup]({DOMAIN}{PRICING}#plans)
+- [Pricing FAQs]({DOMAIN}{PRICING}#faq)
+- [Service terms]({DOMAIN}{PRICING}#service-terms)
+- [Restaurants]({DOMAIN}{RESTAURANT}) · [Healthcare]({DOMAIN}{HOSPITAL}) · [Schools]({DOMAIN}{SCHOOL})
+- [Credentials]({DOMAIN}/credentials.html)
+- [Package breakdown and limitations]({DOMAIN}/llms-full.txt)
+
+- [Advanced PBX and demo]({DOMAIN}{PBX})
 - [{AGENTIC_NAME} for Shopify merchants in Pakistan]({DOMAIN}{AGENTIC_COMMERCE})
 - [AI Calling Agent]({DOMAIN}{AGENT})
-- [AI Receptionist]({DOMAIN}{RECEPTION})
 - [AI PBX plans, setup fees and usage charges]({DOMAIN}{PRICING})
 - [wCRM]({DOMAIN}/products/wcrm.html)
 - [Unified inbox]({DOMAIN}/{INBOX})
@@ -149,3 +159,12 @@ Sitemap: {DOMAIN}/sitemap.xml
 """
     for name in ("llms.txt", "llm.txt", ".llms.txt"):
         write(name, discovery)
+
+    full = discovery
+    for inbound, label in [(True, "Inbound only"), (False, "Combined Cloud PBX")]:
+        full += f"\n## {label} · prepaid 30 days\n"
+        for name, minutes, _, _, _, total in plans(inbound):
+            full += f"- {name} — {minutes:,} AI minutes, PKR {total:,}\n"
+    for question, answer in PBX_PRICING_FAQS + PBX_PACKAGE_TERMS:
+        full += f"\n### {question}\n{answer}\n"
+    write("llms-full.txt", full)
