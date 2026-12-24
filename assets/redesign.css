@@ -77,3 +77,18 @@ footer .brand-light img{width:100%;height:auto}
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+#inbound {background: #edf8f6}
+#inbound thead {background: #12645a}
+#inbound .pbx-plan-scroll {background: white; border-radius: .75rem}
+#inbound .actions {margin-top: 1.25rem}
+.pbx-plan-scroll:focus-visible {outline: 3px solid #12645a}
+@media (max-width: 900px) {
+  .pbx-plan-table :is(th, td):last-child {
+    position: sticky;
+    right: 0;
+    background: #193354;
+    color: white;
+  }
+  .pbx-plan-table tbody td:last-child {background: #f0f5fa; color: #193354}
+}

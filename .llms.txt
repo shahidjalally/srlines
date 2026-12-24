@@ -1,11 +1,20 @@
 # SRLINES
 
-> SRLINES AI Calling Agent & AI-Enabled PBX is a wCRM-integrated business communication platform in Pakistan.
+> SRLINES SOFTWARE HOUSE (SMC-PRIVATE) LIMITED · Umer Town, Sadiqabad, District Rahim Yar Khan, Punjab, Pakistan 64350 · +92 311 110 1966
+> Flagship service for Pakistani SMEs — SRLINES AI Receptionist. AI Receptionist starting from PKR 2,160 per 30 days. Get 200 prepaid AI minutes with zero standard setup fee and zero SRLINES inbound airtime charges under the current operator arrangement. AI conversations use your allowance.
 
-- [Flagship platform and demo](https://srlines.net/products/srlines-pbx.html)
+- [AI Receptionist](https://srlines.net/ai-receptionist-pakistan.html)
+- [Inbound-only packages](https://srlines.net/ai-pbx-pricing-pakistan.html#inbound)
+- [Combined Cloud PBX with outbound calling, PKR 12,000 setup](https://srlines.net/ai-pbx-pricing-pakistan.html#plans)
+- [Pricing FAQs](https://srlines.net/ai-pbx-pricing-pakistan.html#faq)
+- [Service terms](https://srlines.net/ai-pbx-pricing-pakistan.html#service-terms)
+- [Restaurants](https://srlines.net/industries/restaurant-ai-calling.html) · [Healthcare](https://srlines.net/industries/hospital-ai-calling.html) · [Schools](https://srlines.net/industries/school-ai-calling.html)
+- [Credentials](https://srlines.net/credentials.html)
+- [Package breakdown and limitations](https://srlines.net/llms-full.txt)
+
+- [Advanced PBX and demo](https://srlines.net/products/srlines-pbx.html)
 - [wCRM Agentic Commerce for Shopify merchants in Pakistan](https://srlines.net/products/wcrm-agentic-commerce.html)
 - [AI Calling Agent](https://srlines.net/ai-calling-agent-pakistan.html)
-- [AI Receptionist](https://srlines.net/ai-receptionist-pakistan.html)
 - [AI PBX plans, setup fees and usage charges](https://srlines.net/ai-pbx-pricing-pakistan.html)
 - [wCRM](https://srlines.net/products/wcrm.html)
 - [Unified inbox](https://srlines.net/products/unified-inbox.html)

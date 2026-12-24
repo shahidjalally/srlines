@@ -4,12 +4,12 @@ from pathlib import Path
 from html import escape
 from site_identity import (
     AGENTIC_COMMERCE, AGENTIC_DESCRIPTION, AGENTIC_NAME, AGENTIC_PLAN,
-    DESCRIPTION, DOMAIN, EMAIL, FLAGSHIP, LEGAL_NAME, LOCATION, PBX, PHONE, SOCIALS,
+    DESCRIPTION, DOMAIN, EMAIL, FLAGSHIP, PBX_NAME, LEGAL_NAME, LOCATION, PBX, PHONE, SOCIALS,
     UAN, WHATSAPP, agentic_commerce_entity, node, page_schema, ref, service, software,
 )
 from voice_content import (
-    AGENT, CONSULT, HOSPITAL, LANDINGS, PBX_EXTRA_MINUTE_USD,
-    PBX_FAQS, PBX_OPENAI_RATE_PKR, PBX_OPENAI_RATE_USD, PBX_PACKAGE_FEATURES, PBX_PACKAGE_TERMS, PBX_PLANS, PBX_PRICING_FAQS,
+    ACTIVATE, START, SUMMARY, RECEPTION_FAQS, plans, AGENT, CONSULT, HOSPITAL, LANDINGS, PBX_EXTRA_MINUTE_USD,
+    PBX_FAQS, PBX_OPENAI_RATE_PKR, PBX_OPENAI_RATE_USD, PBX_PACKAGE_FEATURES, PBX_PACKAGE_TERMS, PBX_PRICING_FAQS,
     PBX_SECTIONS, PBX_SETUP_PKR, PBX_ZONG_MINUTES, PBX_ZONG_PKR, PBX_ZONG_RATE_PKR,
     PRICING, QUOTE, RECEPTION, RESTAURANT, SCHOOL,
     VIDEO, VIDEO_EMBED, VIDEO_IMAGE, VIDEO_TITLE, VIDEO_UPLOAD_DATE,
@@ -38,7 +38,7 @@ AGENTIC_PRICING = (
 NAV = {
     "Company": [("About SRLINES", "/about.html"), ("Team & Organogram", "/team.html"), ("Credentials & Partnerships", "/credentials.html"), ("Contact", "/contact.html")],
     "Services": [("Services overview", "/services/index.html"), ("Website development", "/services/website-development.html"), ("Web applications", "/services/web-application-development.html"), ("Mobile applications", "/services/mobile-application-development.html"), ("Digital advertising", "/services/digital-advertising.html"), ("NTN consultancy", "/services/ntn-consultancy.html"), ("Meta verification", "/services/meta-verification.html"), ("n8n deployment", "/services/n8n-installation.html"), ("n8n automation", "/services/n8n-workflows.html")],
-    "Products": [("Products overview", "/products/index.html"), (AGENTIC_NAME, AGENTIC_COMMERCE), ("wCRM", "/products/wcrm.html"), ("Shopify Integrated Mobile App", "/products/shopify-mobile-app.html"), ("AI Calling Agent", AGENT), ("AI Receptionist", RECEPTION), ("AI PBX Pricing", PRICING), ("Mobile app", "/products/wcrm-mobile.html"), ("Shopify app", "/products/wcrm-shopify.html"), ("n8n node", "/products/wcrm-n8n.html"), ("WooCommerce plugin", "/products/wcrm-woocommerce.html"), ("Bitrix24 app", "/products/wcrm-bitrix24.html")],
+    "Products": [("AI Receptionist", RECEPTION), ("Receptionist & PBX pricing", PRICING), ("Cloud PBX", PBX), ("Products overview", "/products/index.html"), (AGENTIC_NAME, AGENTIC_COMMERCE), ("wCRM", "/products/wcrm.html"), ("Shopify Integrated Mobile App", "/products/shopify-mobile-app.html"), ("AI Calling Agent", AGENT), ("Mobile app", "/products/wcrm-mobile.html"), ("Shopify app", "/products/wcrm-shopify.html"), ("n8n node", "/products/wcrm-n8n.html"), ("WooCommerce plugin", "/products/wcrm-woocommerce.html"), ("Bitrix24 app", "/products/wcrm-bitrix24.html")],
     "Portfolio": [("Client projects", "/portfolio/index.html"), ("SignSyncer", "/portfolio/signsyncer.html"), ("FormSyncer", "/portfolio/formsyncer.html"), ("Whatsell", "/portfolio/whatsell.html")],
     "Industries": [("Restaurants", RESTAURANT), ("Hospitals & clinics", HOSPITAL), ("Schools & colleges", SCHOOL), ("Real estate", "/industries/real-estate.html"), ("Ecommerce", "/industries/ecommerce.html"), ("Internet service providers", "/industries/isp.html"), ("Professional services", "/industries/professional-services.html"), ("Healthcare", "/industries/healthcare.html"), ("Hospitality", "/industries/hospitality.html"), ("Recruitment", "/industries/recruitment.html")],
 }
@@ -75,10 +75,10 @@ def hrefs(items):
 def header():
     groups=''.join(f'<div class="nav-group"><button type="button" aria-expanded="false">{n}<span aria-hidden="true">⌄</span></button><div class="nav-panel">{hrefs(v)}</div></div>' for n,v in NAV.items())
     mobile=''.join(f'<details><summary>{n}</summary>{hrefs(v)}</details>' for n,v in NAV.items())
-    return f'''<a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/" aria-label="SRLINES home"><img src="/logo.png" alt="SRLINES" width="180" height="60"></a><nav class="desktop-nav" aria-label="Primary"><a class="primary-product" href="{PBX}">AI Calling &amp; PBX</a>{groups}</nav><a class="button quote" href="/contact.html">Request a Quote</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><span aria-hidden="true">☰</span><span>Menu</span></button></header><div class="drawer-backdrop" hidden></div><aside class="mobile-drawer" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true" inert><div class="drawer-head"><b>Explore SRLINES</b><button class="drawer-close" type="button" aria-label="Close menu">×</button></div><nav><a href="/">Home</a><a class="primary-product" href="{PBX}">{escape(FLAGSHIP)}</a>{mobile}<a class="button" href="/contact.html">Request a Quote</a><a href="tel:{PHONE}">Call {UAN}</a><a href="mailto:{EMAIL}">{EMAIL}</a></nav></aside>'''
+    return f'''<a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/" aria-label="SRLINES home"><img src="/logo.png" alt="SRLINES" width="180" height="60"></a><nav class="desktop-nav" aria-label="Primary"><a class="primary-product" href="{RECEPTION}">AI Receptionist</a>{groups}</nav><a class="button quote" href="/contact.html">Request a Quote</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><span aria-hidden="true">☰</span><span>Menu</span></button></header><div class="drawer-backdrop" hidden></div><aside class="mobile-drawer" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true" inert><div class="drawer-head"><b>Explore SRLINES</b><button class="drawer-close" type="button" aria-label="Close menu">×</button></div><nav><a href="/">Home</a><a class="primary-product" href="{RECEPTION}">{escape(FLAGSHIP)}</a>{mobile}<a class="button" href="/contact.html">Request a Quote</a><a href="tel:{PHONE}">Call {UAN}</a><a href="mailto:{EMAIL}">{EMAIL}</a></nav></aside>'''
 
 def footer():
-    return f'''<footer><div><a class="brand brand-light" href="/"><img src="/logo.png" alt="SRLINES" width="180" height="60"></a><p>{DESCRIPTION}</p></div><div><strong>Products and services</strong><a href="{PBX}">{escape(FLAGSHIP)}</a><a href="/products/wcrm.html">wCRM</a><a href="{PRICING}">AI PBX pricing</a><a href="/products/shopify-mobile-app.html">Shopify Integrated Mobile App</a><a href="/services/index.html">Services</a><a href="/products/index.html">Products</a><a href="/portfolio/index.html">Client projects</a><a href="/credentials.html">Credentials</a></div><div><strong>Contact</strong><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:{PHONE}">{UAN}</a><a href="{WHATSAPP}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a><span>{LOCATION}</span></div><div><strong>Verify</strong><a href="/meet-our-partners/">Meet our partners</a><a href="/meta-partner-authority-pakistan.html">Meta credentials</a><a href="https://eservices.secp.gov.pk/eServices/ControllerServlet?request_id=VERIFY_ONLINE_INCORP_CERT&amp;id=0226235" target="_blank" rel="noopener noreferrer">SECP incorporation verification</a><a href="https://play.google.com/store/apps/details?id=net.srlines.wcrm" target="_blank" rel="noopener noreferrer">wCRM Android app on Google Play</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div><small>© 2026 {LEGAL_NAME} · UCIN 0226235 · PSEB IT Company: Z-25-22334/26 · Call Center/BPO: C05/PSEB/2026/8766</small></footer>'''
+    return f'''<footer><div><a class="brand brand-light" href="/"><img src="/logo.png" alt="SRLINES" width="180" height="60"></a><p>{DESCRIPTION}</p></div><div><strong>Products and services</strong><a href="{RECEPTION}">{escape(FLAGSHIP)}</a><a href="/products/wcrm.html">wCRM</a><a href="{PRICING}">Receptionist and PBX pricing</a><a href="/products/shopify-mobile-app.html">Shopify Integrated Mobile App</a><a href="/services/index.html">Services</a><a href="/products/index.html">Products</a><a href="/portfolio/index.html">Client projects</a><a href="/credentials.html">Credentials</a></div><div><strong>Contact</strong><a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:{PHONE}">{UAN}</a><a href="{WHATSAPP}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a><span>{LOCATION}</span></div><div><strong>Verify</strong><a href="/meet-our-partners/">Meet our partners</a><a href="/meta-partner-authority-pakistan.html">Meta credentials</a><a href="https://eservices.secp.gov.pk/eServices/ControllerServlet?request_id=VERIFY_ONLINE_INCORP_CERT&amp;id=0226235" target="_blank" rel="noopener noreferrer">SECP incorporation verification</a><a href="https://play.google.com/store/apps/details?id=net.srlines.wcrm" target="_blank" rel="noopener noreferrer">wCRM Android app on Google Play</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div><small>© 2026 {LEGAL_NAME} · UCIN 0226235 · PSEB IT Company: Z-25-22334/26 · Call Center/BPO: C05/PSEB/2026/8766</small></footer>'''
 
 def shell(path, title, desc, body, crumb="", *, entities=(), faqs=(), about=None, voice=False, media=()):
     canonical=DOMAIN+("/" if path=="index.html" else "/"+path)
@@ -92,7 +92,7 @@ def shell(path, title, desc, body, crumb="", *, entities=(), faqs=(), about=None
     og_image = "/assets/srlines-pbx.webp" if voice else "/Grow%20Sales%20with%20WhatsApp%20CRM%20%26%20Live%20Chat.png"
     og_width, og_height = (960, 960) if voice else (1280, 720)
     robots = '<meta name="robots" content="noindex">' if path == "404.html" else ""
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8">{OPENAI_ADS_PIXEL}{robots}<script src="/assets/whatsapp-conversion.js" defer></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | SRLINES</title><meta name="description" content="{escape(desc,quote=True)}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{escape(title,quote=True)} | SRLINES"><meta property="og:description" content="{escape(desc,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{DOMAIN}{og_image}"><meta property="og:image:width" content="{og_width}"><meta property="og:image:height" content="{og_height}"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/redesign.css">{structured_data}</head><body data-path="/{path}">{header()}<main id="main">{bc}{body}<aside class="flagship-strip" aria-label="Explore flagship solutions"><span>Built for connected business</span><a href="/products/srlines-pbx.html">AI Calling Agent &amp; AI-Enabled PBX →</a><a href="/products/shopify-mobile-app.html">Shopify-integrated mobile app →</a></aside></main>{footer()}<script src="/assets/redesign.js" defer></script></body></html>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8">{OPENAI_ADS_PIXEL}{robots}<script src="/assets/whatsapp-conversion.js" defer></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | SRLINES</title><meta name="description" content="{escape(desc,quote=True)}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{escape(title,quote=True)} | SRLINES"><meta property="og:description" content="{escape(desc,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{DOMAIN}{og_image}"><meta property="og:image:width" content="{og_width}"><meta property="og:image:height" content="{og_height}"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/redesign.css">{structured_data}</head><body data-path="/{path}">{header()}<main id="main">{bc}{body}<aside class="flagship-strip" aria-label="Explore flagship solutions"><span>Built for connected business</span><a href="{RECEPTION}">AI Receptionist →</a><a href="/products/shopify-mobile-app.html">Shopify-integrated mobile app →</a></aside></main>{footer()}<script src="/assets/redesign.js" defer></script></body></html>'''
 
 def hero(kicker,title,text,actions=''):
     return f'<section class="page-hero"><div><span class="eyebrow">{kicker}</span><h1>{title}</h1><p>{text}</p>{actions}</div><div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><b>SR</b></div></section>'
@@ -101,17 +101,18 @@ def cards(items, cls="cards"):
     return f'<div class="{cls}">'+''.join(f'<article><span>{escape(a)}</span><h3>{escape(b)}</h3><p>{escape(c)}</p>{d if len(x)>3 else ""}</article>' for x in items for a,b,c,*rest in [x] for d in [rest[0] if rest else ''])+'</div>'
 
 def faq(items, title="Before we begin"):
-    return '<section class="section faq"><div class="section-title"><span class="eyebrow">Questions</span><h2>'+escape(title)+'</h2></div>'+''.join(f'<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q,a in items)+'</section>'
+    return '<section class="section faq" id="faq"><div class="section-title"><span class="eyebrow">Questions</span><h2>'+escape(title)+'</h2></div>'+''.join(f'<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q,a in items)+'</section>'
 
 def write(path, html):
     p=ROOT/path; p.parent.mkdir(parents=True,exist_ok=True); p.write_text(html,encoding='utf-8')
 
-def voice_actions(*, demo=PBX + "#demo", explore=False):
-    links = [("Watch Live Demo", demo), ("Book a Consultation", CONSULT),
-             ("Request a Quotation", QUOTE)]
-    if explore:
-        links.append(("Explore AI Calling Agent", AGENT))
-    links.append(("Call Our UAN", "tel:" + PHONE))
+def voice_actions(*, demo=PBX + "#demo", combined=False):
+    links = [("Explore Inbound Packages", PRICING + "#inbound"),
+             ("Request an AI Receptionist Demo", ACTIVATE)]
+    if combined:
+        links = [("Compare Cloud PBX Plans", PRICING + "#plans"),
+                 ("Book a Consultation", CONSULT), ("Request a PBX Quotation", QUOTE)]
+    links.extend([("Watch Live Demo", demo), ("Call Our UAN", "tel:" + PHONE)])
     return '<div class="actions voice-actions">' + "".join(
         f'<a class="button{" secondary" if i else ""}" href="{escape(url, quote=True)}">{label}</a>'
         for i, (label, url) in enumerate(links)
@@ -121,7 +122,7 @@ def voice_actions(*, demo=PBX + "#demo", explore=False):
 def voice_visual():
     return ('<figure class="hero-product voice-visual">'
             '<img src="/assets/srlines-pbx.webp" alt="Diagram showing SRLINES PBX with SIP connectivity, IVR, staff extensions and CRM" width="960" height="960" fetchpriority="high">'
-            '<figcaption>SRLINES business telephone system and CRM workflow.</figcaption></figure>')
+            '<figcaption>Advanced routing and CRM options for AI Receptionist.</figcaption></figure>')
 
 
 def voice_hero(label, title, description, actions, visual=None):
@@ -158,10 +159,10 @@ def voice_sections(sections):
 
 
 def voice_resources(current=None):
-    links = [(FLAGSHIP, PBX), ("AI Calling Agent Pakistan", AGENT),
-             ("AI Receptionist Pakistan", RECEPTION), ("Restaurants", RESTAURANT),
+    links = [(FLAGSHIP, RECEPTION), (PBX_NAME, PBX), ("AI Calling Agent Pakistan", AGENT),
+             ("Restaurants", RESTAURANT),
              ("Hospitals and clinics", HOSPITAL), ("Schools and colleges", SCHOOL),
-             ("AI PBX pricing", PRICING), ("wCRM integration", "/products/wcrm.html")]
+             ("Receptionist and PBX pricing", PRICING), ("wCRM integration", "/products/wcrm.html")]
     return '<section class="section tinted voice-resources" id="industries"><h2>Explore business calling</h2><ul>' + "".join(
         f'<li><a href="{url}">{escape(label)}</a></li>' for label, url in links if url != current
     ) + '</ul></section>'
@@ -211,7 +212,7 @@ def build_agentic_commerce():
 
 def flagship_section():
     return f'''<section class="section flagship-section"><div class="section-title"><h2>SRLINES products</h2></div>
-    <div class="cards"><article><h3>{escape(FLAGSHIP)}</h3><p>Conversational voice workflows, SIP telephony, routing and wCRM integration.</p><a href="{PBX}">Explore the flagship platform</a></article>
+    <div class="cards"><article><h3>{escape(FLAGSHIP)}</h3><p>{SUMMARY}</p><a href="{RECEPTION}">Explore AI Receptionist</a><p><a href="{PBX}">Advanced Cloud PBX and outbound calling</a></p></article>
     <article><span class="eyebrow">Sub-flagship product</span><h3>{AGENTIC_NAME}</h3>
     <p>{AGENTIC_DESCRIPTION}</p><p>{AGENTIC_PRICING}</p>
     <p><a href="{AGENTIC_COMMERCE}">Explore {AGENTIC_NAME}</a></p>
@@ -220,51 +221,74 @@ def flagship_section():
     <article><h3>Shopify-integrated mobile app</h3><p>Launch a branded Android shopping app connected to your store.</p><a href="/products/shopify-mobile-app.html">Explore mobile commerce</a></article></div></section>'''
 
 
+def package_table(inbound):
+    anchor = "inbound" if inbound else "plans"
+    title = "AI Receptionist — Inbound Only" if inbound else "AI Cloud PBX — Inbound + Outbound"
+    product = ref((RECEPTION if inbound else PBX) + "#service")
+    headers = ["Package", "AI minutes"]
+    if not inbound:
+        headers.append("Zong (PKR)")
+    headers.extend(["OpenAI (PKR)", "SRLINES /min", "SRLINES (PKR)", "Total (PKR)"])
+    rows, offers = [], []
+    for name, minutes, ai, rate, fee, total in plans(inbound):
+        slug = ("inbound-" if inbound else "") + name.lower()
+        airtime = "" if inbound else f"<td>{PBX_ZONG_PKR:,}</td>"
+        rows.append(
+            f'<tr id="{slug}"><th scope="row">{name}</th>'
+            f'<td>{minutes:,}<small>{minutes // 60} h {minutes % 60:02d} min</small></td>'
+            f'{airtime}<td>{ai:,}</td><td>{rate:.2f}</td><td>{fee:,}</td><td><strong>{total:,}</strong></td></tr>'
+        )
+        terms = ("inbound only, PKR 0 standard setup and SRLINES inbound airtime under current terms"
+                 if inbound else f"shared across inbound and outbound calls, {PBX_ZONG_MINUTES:,} outbound airtime minutes, "
+                 f"one UAN subject to approval and three concurrent sessions, plus PKR {PBX_SETUP_PKR:,} setup")
+        offers.append(node(
+            "Offer", PRICING + "#" + slug, name=name, url=DOMAIN + PRICING + "#" + slug,
+            description=f"{minutes:,} AI minutes per prepaid 30-day cycle, {terms}.",
+            itemOffered=product, offeredBy=ref("/#organization"), price=total, priceCurrency="PKR",
+            priceSpecification={
+                "@type": "UnitPriceSpecification", "price": total, "priceCurrency": "PKR",
+                "referenceQuantity": {"@type": "QuantitativeValue", "value": 30, "unitCode": "DAY"},
+            }))
+    catalog = node("OfferCatalog", PRICING + "#" + anchor, name=title, itemListElement=offers)
+    columns = "".join(f'<th scope="col">{label}</th>' for label in headers)
+    intro = ("Answer inbound calls, capture enquiries and take booking requests. Standard setup and SRLINES inbound "
+             "airtime cost PKR 0 under current terms. No outbound bundle or physical PBX required."
+             if inbound else "Add outbound calling and advanced routing. Both directions share one AI allowance at the same rate.")
+    return f"""<section class="section pbx-pricing" id="{anchor}"><div class="pbx-plan-content">
+        <h2 id="{anchor}-title">{title}</h2><p>{intro} All prices in PKR per prepaid 30 days.</p>
+        <div class="pbx-plan-scroll" role="region" aria-labelledby="{anchor}-title" tabindex="0">
+        <table class="pbx-plan-table" aria-labelledby="{anchor}-title" aria-describedby="{anchor}-notes">
+        <thead><tr>{columns}</tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+        <div class="pbx-rate-notes" id="{anchor}-notes">""", catalog
+
+
 def build_pbx_pricing():
-    title = "AI Calling Agent & PBX Pricing in Pakistan"
-    description = ("Compare SRLINES AI PBX plans in Pakistan with PKR totals, a shared inbound and outbound AI allowance "
-                   "and separate Zong, OpenAI and SRLINES costs.")
+    title = "AI Receptionist Pricing Pakistan | Inbound & Cloud PBX"
+    description = f"Compare prepaid AI receptionist plans from PKR {START:,} per 30 days with zero inbound-only setup fee and advanced Cloud PBX with outbound airtime."
     quote_url = escape(QUOTE, quote=True)
-    body = f'''<section class="page-hero pbx-pricing-hero"><div>
-        <h1>AI Calling Agent and PBX Pricing in Pakistan</h1>
-        <p>Prepaid plans for a managed AI receptionist that answers routine calls,
-        captures enquiries and routes exceptions to your team.</p>
-        <div class="actions voice-actions"><a class="button" href="#plans">Compare plans</a>
-        <a class="button secondary" href="{quote_url}">Request a quote</a></div>
-    </div></section>'''
-    packages = []
-    for name, minutes, openai_cost, srlines_rate in PBX_PLANS:
-        srlines_cost = minutes * srlines_rate
-        total = PBX_ZONG_PKR + openai_cost + srlines_cost
-        packages.append((name, minutes, openai_cost, srlines_rate, srlines_cost, total))
-    rows = "".join(
-        f'<tr id="{name.lower()}"><th scope="row">{name}</th>'
-        f'<td>{minutes:,}<small>{minutes // 60} h {minutes % 60:02d} min</small></td>'
-        f'<td>{PBX_ZONG_PKR:,}</td><td>{openai_cost:,}</td><td>{srlines_rate:.2f}</td>'
-        f'<td>{srlines_cost:,}</td><td><strong>{total:,}</strong></td></tr>'
-        for name, minutes, openai_cost, srlines_rate, srlines_cost, total in packages
-    )
-    body += f'''<section class="section pbx-pricing" id="plans"><div class="pbx-plan-content">
-        <h2 id="pbx-plans-title">Simple monthly packages</h2>
-        <p>All plans are prepaid and renew every 30 days. The table shows the <strong>total AI conversation time</strong> for each plan.
-        Inbound and outbound AI calls share this allowance and use the same AI rate within the plan.</p>
-        <div class="pbx-plan-scroll" role="region" aria-labelledby="pbx-plans-title" tabindex="0">
-            <table class="pbx-plan-table" aria-labelledby="pbx-plans-title" aria-describedby="pbx-rate-notes">
-                <thead><tr><th scope="col">Plan</th><th scope="col">AI minutes</th><th scope="col">Zong (PKR)</th>
-                <th scope="col">OpenAI (PKR)</th><th scope="col">SRLINES /min</th><th scope="col">SRLINES (PKR)</th>
-                <th scope="col">Total (PKR)</th></tr></thead>
-                <tbody>{rows}</tbody>
-            </table>
-        </div>
-        <div class="pbx-rate-notes" id="pbx-rate-notes">
-            <p>Zong: {PBX_ZONG_MINUTES:,} outbound airtime minutes are included in each plan total
+    inbound, reception_catalog = package_table(True)
+    combined, plan_catalog = package_table(False)
+    body = f"""<section class="page-hero pbx-pricing-hero"><div>
+        <h1>AI Receptionist pricing in Pakistan</h1><p>{SUMMARY}</p>
+        <p>Choose inbound answering without an outbound bundle or physical PBX. For outbound calls, choose combined Cloud PBX.</p>
+        <div class="actions voice-actions"><a class="button" href="#inbound">Explore Inbound Packages</a>
+        <a class="button secondary" href="#plans">Compare Inbound + Outbound</a></div></div></section>
+        {inbound}
+        <p>Estimated OpenAI consumption is USD {PBX_OPENAI_RATE_USD:.4f}/min (about PKR {PBX_OPENAI_RATE_PKR:.2f}).
+        Larger packs lower the SRLINES rate. Each AI call rounds up to a full minute.</p>
+        <p>Unused minutes expire after 30 days. Extra minutes cost USD {PBX_EXTRA_MINUTE_USD:.2f}/min prepaid, subject to availability.
+        Taxes, integrations and custom work are extra.</p></div>
+        <div class="actions"><a class="button" href="{ACTIVATE}">Activate Your AI Receptionist</a></div>
+        </div></section>
+        {combined}
+            <p>Zong: {PBX_ZONG_MINUTES:,} outbound airtime minutes are included in each combined plan total
             at PKR {PBX_ZONG_RATE_PKR:.2f}/min (PKR {PBX_ZONG_PKR:,} per 30 days). Inbound airtime is free under the operator arrangement.
             Airtime and AI conversation time are measured separately.</p>
             <p>OpenAI: USD {PBX_OPENAI_RATE_USD:.4f}/min (approx. PKR {PBX_OPENAI_RATE_PKR:.2f}). AI minutes vary by plan.</p>
             <p>Rates may change at short notice due to Zong tariffs, USD/PKR changes and inflation.</p>
         </div>
         <div id="charges">
-            <p><strong>One-time implementation and setup:</strong> PKR {PBX_SETUP_PKR:,} per business, payable in advance.
+            <p><strong>Combined Cloud PBX implementation and setup:</strong> PKR {PBX_SETUP_PKR:,} per business, payable in advance.
             Covers account setup, basic agent configuration, portal onboarding and initial setup of the included UAN,
             three concurrent sessions, IVR, keypad routing and soft extensions. Custom integrations, additional numbers
             and substantial workflow development are quoted separately.</p>
@@ -272,14 +296,14 @@ def build_pbx_pricing():
             prepaid and subject to availability. SRLINES confirms rates for outbound airtime beyond the bundle and
             any destination-specific charges before activation.</p>
         </div>
-    </div></section>'''
+    </div></section>"""
     body += '<section class="section tinted pbx-pricing" id="included">'
-    body += '<div class="section-title"><h2>What each plan includes</h2></div>'
+    body += '<div class="section-title"><h2>Combined Cloud PBX features</h2></div>'
     body += '<div class="voice-sections">' + "".join(
         f'<article><h3>{escape(heading)}</h3><p>{escape(copy)}</p></article>'
         for heading, copy in PBX_PACKAGE_FEATURES
     ) + '</div></section>'
-    body += faq(PBX_PRICING_FAQS, "AI PBX pricing FAQs")
+    body += faq(PBX_PRICING_FAQS, "Receptionist and PBX pricing FAQs")
     body += '<section class="section tinted pbx-pricing" id="service-terms">'
     body += '<div class="section-title"><h2>Service terms and safeguards</h2></div>'
     body += '<div class="voice-sections">' + "".join(
@@ -288,37 +312,22 @@ def build_pbx_pricing():
     ) + '</div></section>'
     body += voice_resources(PRICING)
     body += f'''<section class="cta">
-        <h2>Request a quote for your calling setup</h2>
+        <h2>Request a combined Cloud PBX quote</h2>
         <p>Share your expected inbound minutes, busiest call times, any outbound needs and the workflows you want to automate.</p>
         <a class="button light" href="{quote_url}">Request a quote</a>
         <a class="button light" href="tel:{PHONE}">Call {UAN}</a>
     </section>'''
 
-    managed_service = ref(PBX + "#service")
-    plan_offers = [
-        node("Offer", PRICING + "#" + name.lower(), name=name,
-             url=DOMAIN + PRICING + "#" + name.lower(),
-             description=(f"Includes {minutes:,} AI minutes shared across inbound and outbound calls per prepaid 30-day cycle, "
-                          "one UAN and three concurrent call sessions."),
-             itemOffered=managed_service, offeredBy=ref("/#organization"),
-             price=total, priceCurrency="PKR",
-             priceSpecification={
-                 "@type": "UnitPriceSpecification", "price": total, "priceCurrency": "PKR",
-                 "referenceQuantity": {"@type": "QuantitativeValue", "value": 30, "unitCode": "DAY"},
-             })
-        for name, minutes, _, _, _, total in packages
-    ]
-    plan_catalog = node("OfferCatalog", PRICING + "#plans", name="Simple monthly packages",
-                        itemListElement=plan_offers)
-    write(PRICING.lstrip("/"), shell(PRICING.lstrip("/"), title, description, body, "AI PBX Pricing",
-                                     voice=True, entities=(plan_catalog,), about=managed_service))
+    write(PRICING.lstrip("/"), shell(PRICING.lstrip("/"), title, description, body, "AI Receptionist and PBX Pricing",
+                                     voice=True, entities=(reception_catalog, plan_catalog),
+                                     faqs=PBX_PRICING_FAQS, about=ref(RECEPTION + "#service")))
 
 
 def build_voice():
     pbx_title = "AI Calling Agent & AI PBX in Pakistan"
     pbx_desc = "Explore SRLINES conversational AI, business SIP, UAN, IVR, call recording, human handover and wCRM integration. Watch the demo or request a quote."
-    pbx = voice_hero("Flagship voice platform", "AI Calling Agent and AI-Enabled PBX System in Pakistan",
-                     "Combine conversational AI, business telephony and wCRM in a phone system configured around your number, callers and staff.", voice_actions(demo="#demo"))
+    pbx = voice_hero("Advanced Cloud PBX", "AI Calling Agent and AI-Enabled PBX System in Pakistan",
+                     "Start with inbound AI Receptionist for answering only. For outbound calls, combine conversational AI, business telephony and wCRM in a phone system configured around your number, callers and staff.", voice_actions(demo="#demo", combined=True))
     pbx += demo_section() + voice_sections(PBX_SECTIONS) + voice_resources(PBX)
     pbx += voice_sections([
         ("AI-powered contact center in Pakistan", "Start by mapping inbound queues, staff hours and overflow, then decide which calls the AI can answer, when a live agent should take over and how follow-ups reach wCRM. Test transfers, reporting, consent and carrier capacity with your own call scenarios before rollout."),
@@ -326,22 +335,23 @@ def build_voice():
     pbx += faq(PBX_FAQS, "AI Calling Agent and PBX FAQs")
     write(PBX.lstrip("/"), shell(PBX.lstrip("/"), pbx_title, pbx_desc, pbx, "AI Calling & PBX",
                                  voice=True, faqs=PBX_FAQS, entities=(
-        service(PBX, FLAGSHIP, pbx_desc),
-        software(PBX, FLAGSHIP, pbx_desc, genre="Business telephony software",
+        service(PBX, PBX_NAME, pbx_desc, hasOfferCatalog=ref(PRICING + "#plans")),
+        software(PBX, PBX_NAME, pbx_desc, genre="Business telephony software",
                  image=DOMAIN + "/assets/srlines-pbx.webp"),
     ), about=ref(PBX + "#software"), media=demo_media()))
 
     for path, (title, description, heading, intro, sections, faqs) in LANDINGS.items():
         visual = ('<div class="voice-flow"><h2>Call workflow</h2><ol>'
                   + "".join(f'<li>{escape(step)}</li>' for step in FLOW_STEPS[path]) + '</ol></div>')
-        body = voice_hero("Business calling", heading, intro, voice_actions(), visual)
+        body = voice_hero("Business calling", heading, intro if path == RECEPTION else intro + f" Inbound AI Receptionist starts at PKR {START:,} per 30 days.", voice_actions(combined=path == AGENT), visual)
         body += voice_sections(sections) + faq(faqs, heading + " FAQs") + voice_resources(path)
-        body += f'<section class="cta"><h2>Plan your calling workflow</h2><p>Share your number, call volume and the enquiries you want to handle.</p><a class="button light" href="{escape(QUOTE, quote=True)}">Request a Quotation</a></section>'
-        entities = (service(path, heading, description,
+        body += f'<section class="cta"><h2>Plan your calling workflow</h2><p>Share your number, call volume and the enquiries you want to handle.</p><a class="button light" href="{ACTIVATE}">Activate Your AI Receptionist</a></section>'
+        catalog = {"hasOfferCatalog": ref(PRICING + "#inbound")} if path == RECEPTION else {}
+        entities = (service(path, FLAGSHIP if path == RECEPTION else heading, description, **catalog,
                             audience={"@type": "BusinessAudience", "name": AUDIENCES[path]}),)
         write(path.lstrip("/"), shell(path.lstrip("/"), title, description, body, title,
                                      voice=True, entities=entities, faqs=faqs,
-                                     about=ref(PBX + "#software")))
+                                     about=ref(path + "#service")))
 
 
     build_pbx_pricing()
@@ -422,16 +432,16 @@ def build_search_landings():
 
 
 def build():
-    home = voice_hero("SRLINES business communication",
-                      "AI Calling Agents and AI-Enabled PBX for Pakistani Businesses",
-                      "Answer and make business calls in Urdu or English with an AI receptionist. Connect local SIP telephony, transfer callers to staff and bring call workflows into wCRM.",
-                      voice_actions(demo="#demo", explore=True))
+    home = voice_hero("Inbound AI answering for Pakistani businesses",
+                      "Never Miss a Business Call Again with SRLINES AI Receptionist",
+                      "Affordable AI telephone answering for Pakistani businesses, subject to capacity and service availability. " + SUMMARY,
+                      voice_actions(demo="#demo"))
     home += voice_sections([
         ("How AI calling works", "A caller explains what they need in their own words. An AI calling agent uses approved business information to answer routine questions or routes the call to staff. The PBX handles the telephone connections, extensions and routing."),
         ("Give every enquiry a route", "Plan for peak hours, after-hours requests and missed enquiries. Use IVR, recording and reporting where appropriate, and decide what call activity should reach wCRM for follow-up."),
         ("From a demo to your business number", "Bring a sample call and your current carrier. We map the workflow, confirm SIP and number compatibility, then test call quality, escalation and capacity before launch."),
     ]) + demo_section() + voice_resources()
-    home_faqs = [PBX_FAQS[i] for i in (0, 2, 4, 6)]
+    home_faqs = RECEPTION_FAQS[:4]
     home += faq(home_faqs, "Business calling FAQs")
     home+=flagship_section()
     home+='''<section class="trust-grid" aria-label="Verifiable company and product references"><a href="https://eservices.secp.gov.pk/eServices/ControllerServlet?request_id=VERIFY_ONLINE_INCORP_CERT&amp;id=0226235" target="_blank" rel="noopener noreferrer"><span>Company registration</span><strong>SECP incorporation verification</strong><small>UCIN 0226235 · SRLINES SOFTWARE HOUSE (SMC-PRIVATE) LIMITED</small></a><a href="https://play.google.com/store/apps/details?id=net.srlines.wcrm" target="_blank" rel="noopener noreferrer"><span>Published application</span><strong>wCRM Android app on Google Play</strong><small>Explore the official wCRM Android application</small></a><a href="/Meta%20Tech%20Provider%20Certificate.pdf" target="_blank" rel="noopener noreferrer"><span>Meta credential evidence</span><strong>Technology Provider certificate</strong><small>Explore our technology provider documentation</small></a></section>
@@ -442,11 +452,11 @@ def build():
     <section class="section faq"><div class="section-title"><span class="eyebrow">Questions from international buyers</span><h2>Before we start.</h2></div><details><summary>Where is SRLINES based?</summary><p>SRLINES is based in Sadiqabad, Punjab, Pakistan and works with organisations in Pakistan and internationally.</p></details><details><summary>Who owns platform accounts and project deliverables?</summary><p>Account ownership, access, source code, intellectual property and licences are recorded in the proposal or contract. For WhatsApp projects, we plan around customer-controlled Meta assets where the platform permits.</p></details><details><summary>Can you guarantee Meta verification or an AI outcome?</summary><p>No. We can assist with setup, integration and submission preparation, but Meta controls its decisions and automation outcomes depend on data, systems and agreed review controls.</p></details><details><summary>How do remote projects stay visible?</summary><p>The agreed proposal identifies milestones, review points, communication channels, responsibilities and acceptance criteria.</p></details></section>
     <section class="cta"><span class="eyebrow">Have a software or integration brief?</span><h2>Turn it into a practical delivery plan.</h2><p>Tell us the business problem, current systems and target outcome. We will reply with relevant questions and the next step.</p><a class="button light" href="/contact.html">Discuss your project</a></section>'''
     home += '<section class="section"><h2>Explore automation guides</h2><p><a href="https://blog.srlines.net/" target="_blank" rel="noopener noreferrer">Read the SRLINES blog</a> for customer communication, WhatsApp and business automation guides.</p></section>'
-    write('index.html', shell('index.html', 'AI Calling Agent & AI-Enabled PBX Pakistan',
-          'Automate business calls with SRLINES AI Calling Agents and AI-enabled PBX in Pakistan. Explore AI reception, IVR and wCRM Agentic Commerce for Shopify.',
+    write('index.html', shell('index.html', 'AI Receptionist Pakistan | 24/7 Business Call Answering',
+          f'AI phone answering for Pakistani businesses from PKR {START:,} per 30 days. Capture enquiries and appointment requests in Urdu or English where configured.',
           home, voice=True, faqs=home_faqs, media=demo_media()))
 
-    about=hero('Ideas to Impact','Technology with purpose. Delivery with precision.','SRLINES SOFTWARE HOUSE (SMC-PRIVATE) LIMITED works with business owners, agencies and operational teams in Pakistan and international markets.')+'''<section class="section split"><div><h2>What we do</h2><p>We translate business processes into websites, applications, connected workflows and measured digital operations. Our flagship platform is <a href="/products/srlines-pbx.html">SRLINES AI Calling Agent &amp; AI-Enabled PBX</a>, integrated with wCRM. Our other products include branded Shopify mobile commerce. We combine product expertise with bespoke software delivery to help your business operate with confidence.</p></div><div><h2>How we work</h2><ul class="checks"><li>Clarify the problem, users and constraints</li><li>Define scope, access and acceptance criteria</li><li>Build and review in practical stages</li><li>Document launch, ownership and next steps</li></ul></div></section>'''
+    about=hero('Ideas to Impact','Technology with purpose. Delivery with precision.','SRLINES SOFTWARE HOUSE (SMC-PRIVATE) LIMITED works with business owners, agencies and operational teams in Pakistan and international markets.')+'''<section class="section split"><div><h2>What we do</h2><p>We translate business processes into websites, applications, connected workflows and measured digital operations. Our flagship service is <a href="/ai-receptionist-pakistan.html">SRLINES AI Receptionist</a> for inbound business calls. Our other products include branded Shopify mobile commerce. We combine product expertise with bespoke software delivery to help your business operate with confidence.</p></div><div><h2>How we work</h2><ul class="checks"><li>Clarify the problem, users and constraints</li><li>Define scope, access and acceptance criteria</li><li>Build and review in practical stages</li><li>Document launch, ownership and next steps</li></ul></div></section>'''
     about += f'''<section class="section split"><div><h2>Company credentials</h2>
     <p>SRLINES is an SECP-registered Single Member Private Limited Company and is registered with PSEB for IT and Call Center/BPO services. SRLINES uses PTA IP-whitelisted infrastructure for relevant deployments.</p>
     <p>Explore <a href="/credentials.html">registration references and Meta credentials</a>, including SRLINES’ Meta Badged Partner and Meta Verified Technology Provider references.</p></div>
@@ -478,7 +488,7 @@ def build():
         body=hero('Professional service',title,tag,'<div class="actions"><a class="button" href="/contact.html?service='+slug+'">Request a Quote</a></div>')
         body+=f'''<section class="section"><div class="split"><div><span class="eyebrow">Business problem</span><h2>Move from an unclear requirement to an accountable delivery plan.</h2><p>{audience}</p><p>Discovery identifies the current constraint, intended users, dependencies and a useful definition of done before implementation.</p></div><div><span class="eyebrow">Scope &amp; deliverables</span><h2>What the engagement can cover</h2><ul class="checks">{''.join('<li>'+escape(x)+'</li>' for x in deliver)}</ul></div></div></section><section class="section tinted"><div class="section-title"><span class="eyebrow">Delivery process</span><h2>A transparent path from brief to handover.</h2></div>'''+cards([('01','Discover','Confirm goals, users, systems, risks and success criteria.'),('02','Define','Agree deliverables, responsibilities, review points and quotation.'),('03','Deliver','Implement in reviewable stages and test against the agreed scope.'),('04','Handover','Launch or transfer with documentation and clearly scoped support.')])+f'''</section><section class="section split"><div><h2>What you provide</h2><p>{needs}</p></div><div><h2>Relevant SRLINES experience</h2><p>Our wCRM integrations and selected <a href="/portfolio/index.html">client projects</a> demonstrate experience connecting interfaces, data and operational workflows. Relevance is confirmed during discovery rather than assumed.</p></div></section>'''+faq(faqs)+'''<section class="cta"><h2>Discuss your requirements.</h2><p>Share the business problem and available systems. We will respond with questions and a tailored proposal and clear next steps.</p><a class="button light" href="/contact.html">Discuss Your Project</a></section>'''
         write(f'services/{slug}.html',shell(f'services/{slug}.html',title,tag+' Scope, process, client inputs and service-specific FAQs.',body,title, entities=(service(f'/services/{slug}.html', title, tag),), faqs=faqs))
-    overview=hero('Professional services','Technology and operational support, scoped around your business.','Choose a specialist service or start with the problem. Each engagement begins with requirements, dependencies and a quotation.')+'<section class="section">'+cards(service_cards)+'</section>'
+    overview=hero('Professional services','Technology and operational support, scoped around your business.','Our virtual receptionist helps SMEs and professional practices answer after-hours enquiries, share office hours and take appointment requests. Choose a specialist service or start with the problem. Each engagement begins with requirements, dependencies and a quotation.', f'<a class="button" href="{RECEPTION}">Explore AI Receptionist</a>')+'<section class="section">'+cards(service_cards)+'</section>'
     write('services/index.html',shell('services/index.html','Services','Explore SRLINES software development, advertising, consultancy, n8n deployment and automation services.',overview,'Services'))
 
     build_voice()
@@ -496,8 +506,8 @@ def build():
         fields = {"genre": "Android business software"} if slug == "wcrm-mobile" else {}
         write(f'products/{slug}.html', shell(f'products/{slug}.html', title, desc, body, title,
               entities=(software(f'/products/{slug}.html', title, desc, **fields),)))
-    overview=hero('SRLINES product portfolio','Connected communications. Branded commerce. Smarter operations.','Explore our flagship AI Calling Agent and AI-enabled PBX, wCRM Agentic Commerce for Shopify in Pakistan, the wCRM ecosystem and branded mobile commerce.')+flagship_section()+'<section class="section">'+cards(prod_cards)+'</section>'
-    write('products/index.html',shell('products/index.html','Products & wCRM Ecosystem','Compare SRLINES AI Calling Agent and AI-enabled PBX, wCRM Agentic Commerce for Shopify, branded mobile apps and business integrations.',overview,'Products'))
+    overview=hero('SRLINES product portfolio','Connected communications. Branded commerce. Smarter operations.','Explore our flagship AI Receptionist, advanced Cloud PBX, wCRM Agentic Commerce for Shopify in Pakistan, the wCRM ecosystem and branded mobile commerce.')+flagship_section()+'<section class="section">'+cards(prod_cards)+'</section>'
+    write('products/index.html',shell('products/index.html','Products & wCRM Ecosystem','Compare SRLINES AI Receptionist, AI Calling Agent and AI-enabled PBX, wCRM Agentic Commerce for Shopify, branded mobile apps and business integrations.',overview,'Products'))
 
     p_cards=[]
     for slug,title,tag,desc,cat in portfolio:
@@ -511,14 +521,19 @@ def build():
     industries=[('real-estate','Real Estate Solutions','Connect property enquiries, sales follow-up and campaign workflows.','Developers, agencies and property teams can combine responsive web experiences, advertising operations, workflow automation and wCRM conversation management.'),('ecommerce','Ecommerce Solutions','Connect storefront activity with customer communication.','Launch a Shopify-connected mobile shopping app with your own brand, a web-based admin panel and synchronized products and orders. Connect customer conversations through wCRM and your sales or support teams through SRLINES PBX.'),('isp','ISP Solutions','Build clearer customer and operational workflows for ISPs.','Internet service providers can explore customer portals, enquiry management, payment-related integrations and automated service workflows, subject to available systems and permissions.')]
     for slug,title,tag,text in industries:
         body=hero('Industry solutions',title,tag,'<div class="actions"><a class="button" href="/contact.html">Request a Quote</a></div>')+f'''<section class="section split"><div><h2>Where we can help</h2><p>{text}</p></div><div><h2>Possible building blocks</h2><ul class="checks"><li>Website or application delivery</li><li>wCRM customer-conversation workflows</li><li>n8n integration and automation</li><li>Digital advertising and measurement support</li></ul></div></section><section class="cta"><h2>Map a solution around your systems.</h2><a class="button light" href="/contact.html">Discuss Your Project</a></section>'''
+        reception_use = {
+            "real-estate": "Capture property enquiries, collect lead details and request viewing appointments.",
+            "ecommerce": "Answer product, delivery and return-policy questions. Route order enquiries to staff unless a live lookup is configured.",
+        }.get(slug, "Answer routine support calls after hours and collect requests for your team.")
+        body += f'<section class="section"><h2><a href="{RECEPTION}">Inbound AI Receptionist</a></h2><p>{reception_use}</p></section>'
         body += '<section class="section"><h2>Handle calls and enquiries</h2><p><a href="/products/srlines-pbx.html">Explore SRLINES AI Calling Agent and AI-Enabled PBX</a> for business telephone routing and CRM-connected workflows.</p></section>'
         write(f'industries/{slug}.html',shell(f'industries/{slug}.html',title,tag,body,title))
 
-    contact=hero('Contact SRLINES','Tell us what needs to work better.','Request an AI Calling Agent and PBX consultation or quotation, explore wCRM and branded commerce, or outline an integration requirement.')+f'''<section class="section contact-layout"><form id="contact-form" action="mailto:{EMAIL}" method="post" enctype="text/plain" novalidate><h2 data-enquiry-heading>Request a quote</h2><p>Tell us the outcome you need and the systems involved. We will review your enquiry and reply with clarifying questions or a suitable next step.</p><label>Name <input name="name" autocomplete="name" required></label><label>Business email <input type="email" name="email" autocomplete="email" required></label><label>Phone <input type="tel" name="phone" autocomplete="tel"></label><label>Area of interest <select name="interest" required><option value="">Choose one</option><option value="SRLINES PBX">AI Calling Agent &amp; PBX</option><option>wCRM</option><option>Software development</option><option>Shopify Integrated Mobile App</option><option>Automation / n8n</option><option>Digital advertising</option><option>NTN consultancy</option><option>Meta verification consultancy</option></select></label><label class="full">Project or requirement <textarea name="message" rows="6" required></textarea></label><label class="trap" aria-hidden="true">Website<input name="wcrm_website" tabindex="-1" autocomplete="off"></label><button class="button" type="submit">Send Request</button><div class="form-status" data-wcrm-result role="status" aria-live="polite"></div></form><aside><h2>Direct contact</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a></p><p><a href="tel:{PHONE}">{UAN}</a></p><p><a href="{WHATSAPP}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></p><p>{LOCATION}</p><p><a href="/privacy.html">Read our privacy policy</a></p><p class="notice">Do not send passwords or secret API keys through this form. Access requirements are agreed after scope and identity are confirmed.</p></aside></section><script src="https://crm.srlines.net/form-widget.js" data-form-id="wf_n7XM70piQmFNx5ZJY7kfckWj" data-form-selector="#contact-form" defer></script>'''
-    write('contact.html',shell('contact.html','Contact / Request a Quote','Contact SRLINES for an AI Calling Agent, PBX, software, automation or wCRM quotation.',contact,'Contact'))
+    contact=hero('Contact SRLINES','Tell us what needs to work better.','Activate your inbound AI Receptionist, request a Cloud PBX consultation or quotation, explore wCRM and branded commerce, or outline an integration requirement.')+f'''<section class="section contact-layout"><form id="contact-form" action="mailto:{EMAIL}" method="post" enctype="text/plain" novalidate><h2 data-enquiry-heading>Request a quote</h2><p>Tell us the outcome you need and the systems involved. We will review your enquiry and reply with clarifying questions or a suitable next step.</p><label>Name <input name="name" autocomplete="name" required></label><label>Business email <input type="email" name="email" autocomplete="email" required></label><label>Phone <input type="tel" name="phone" autocomplete="tel"></label><label>Area of interest <select name="interest" required><option value="">Choose one</option><option>Inbound-only AI Receptionist</option><option value="SRLINES PBX">Cloud PBX — inbound and outbound</option><option>Custom business integration</option><option>wCRM</option><option>Software development</option><option>Shopify Integrated Mobile App</option><option>Automation / n8n</option><option>Digital advertising</option><option>NTN consultancy</option><option>Meta verification consultancy</option></select></label><label class="full">Project or requirement <textarea name="message" rows="6" required></textarea></label><label class="trap" aria-hidden="true">Website<input name="wcrm_website" tabindex="-1" autocomplete="off"></label><button class="button" type="submit">Send Request</button><div class="form-status" data-wcrm-result role="status" aria-live="polite"></div></form><aside><h2>Direct contact</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a></p><p><a href="tel:{PHONE}">{UAN}</a></p><p><a href="{WHATSAPP}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></p><p>{LOCATION}</p><p><a href="/privacy.html">Read our privacy policy</a></p><p class="notice">Do not send passwords or secret API keys through this form. Access requirements are agreed after scope and identity are confirmed.</p></aside></section><script src="https://crm.srlines.net/form-widget.js" data-form-id="wf_n7XM70piQmFNx5ZJY7kfckWj" data-form-selector="#contact-form" defer></script>'''
+    write('contact.html',shell('contact.html','Contact / Request a Quote','Contact SRLINES for an inbound AI Receptionist, Cloud PBX, software, automation or wCRM quotation.',contact,'Contact'))
 
     privacy=hero('Legal','Privacy Policy','How SRLINES handles information submitted through this website and related enquiries.')+'''<article class="legal"><h2>Information we receive</h2><p>We may receive identity, contact, business and project information you submit, plus ordinary technical request data produced when a website is accessed.</p><h2>Why it is used</h2><p>Information may be used to respond to enquiries, prepare quotations, provide requested services, protect systems and meet legal obligations.</p><h2>Forms and processors</h2><p>The quotation form uses the existing wCRM form integration hosted at crm.srlines.net. Its availability and submission confirmation determine whether a form request was received. You may instead email us.</p><h2>Sharing and retention</h2><p>Information is shared only where needed for service delivery, legal compliance or a processor acting on our behalf. Retention depends on the enquiry, contract and applicable requirements.</p><h2>Your choices</h2><p>Contact <a href="mailto:contact@srlines.net">contact@srlines.net</a> with a relevant privacy request. Rights and exceptions depend on applicable law.</p><p><strong>Last updated:</strong> 30 September 2026.</p></article>'''
-    terms=hero('Legal','Terms of Service','General website and enquiry terms. A signed proposal or service agreement controls project-specific delivery.')+'''<article class="legal"><h2>Website information</h2><p>Website content is general information and may change. Marketplace, platform and government decisions remain controlled by their respective operators.</p><h2>Services and quotations</h2><p>Scope, fees, access, delivery responsibilities, intellectual property, support and acceptance criteria are established in the applicable quotation or agreement. No completion date or price is implied by this website.</p><h2>Consultancy limitations</h2><p>NTN and Meta verification services provide preparation and guidance. SRLINES is not a government authority and cannot guarantee registration, verification, approval or platform decisions.</p><h2>Third-party services</h2><p>External platforms have their own terms, charges and availability. Customers remain responsible for authorised access, lawful data use and compliance relevant to their operations.</p><h2>Contact</h2><p>Questions may be sent to <a href="mailto:contact@srlines.net">contact@srlines.net</a>.</p><p><strong>Last updated:</strong> 30 September 2026.</p></article>'''
+    terms=hero('Legal','Terms of Service','General website and enquiry terms. A signed proposal or service agreement controls project-specific delivery.')+'''<article class="legal"><h2>Telephone services</h2><p>Standard inbound-only setup is PKR 0. Combined Cloud PBX setup is PKR 12,000. Review <a href="/ai-pbx-pricing-pakistan.html#service-terms">prepaid usage and service terms</a>.</p><h2>Website information</h2><p>Website content is general information and may change. Marketplace, platform and government decisions remain controlled by their respective operators.</p><h2>Services and quotations</h2><p>Scope, fees, access, delivery responsibilities, intellectual property, support and acceptance criteria are established in the applicable quotation or agreement. No completion date or price is implied by this website.</p><h2>Consultancy limitations</h2><p>NTN and Meta verification services provide preparation and guidance. SRLINES is not a government authority and cannot guarantee registration, verification, approval or platform decisions.</p><h2>Third-party services</h2><p>External platforms have their own terms, charges and availability. Customers remain responsible for authorised access, lawful data use and compliance relevant to their operations.</p><h2>Contact</h2><p>Questions may be sent to <a href="mailto:contact@srlines.net">contact@srlines.net</a>.</p><p><strong>Last updated:</strong> 30 September 2026.</p></article>'''
     write('privacy.html',shell('privacy.html','Privacy Policy','SRLINES website privacy policy covering enquiries, forms, use, sharing and choices.',privacy,'Privacy'))
     write('terms.html',shell('terms.html','Terms of Service','General SRLINES website, quotation, consultancy and third-party service terms.',terms,'Terms'))
 

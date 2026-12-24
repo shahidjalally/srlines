@@ -4,11 +4,11 @@ Use existing verified account access. The website repository change requires no 
 
 **Short description**
 
-SRLINES provides AI Calling Agents and AI-Enabled PBX for businesses in Pakistan. The platform handles inbound and outbound calls in Urdu and English, routes callers to staff and connects with wCRM.
+SRLINES AI Receptionist answers inbound business calls in Pakistan from PKR 2,160 for 200 prepaid AI minutes per 30 days. Standard setup and SRLINES inbound airtime cost PKR 0 under current terms.
 
 **Company About description**
 
-SRLINES SOFTWARE HOUSE (SMC-PRIVATE) LIMITED is a business communication and automation technology company in Sadiqabad, Pakistan. Its flagship AI Calling Agent and AI-Enabled PBX combines conversational voice, Pakistani SIP telephony, IVR, call recording, human handover and wCRM integration. SRLINES also builds branded Shopify mobile apps, custom software and business integrations.
+SRLINES SOFTWARE HOUSE (SMC-PRIVATE) LIMITED is a business communication and automation technology company in Sadiqabad, Pakistan. Its flagship AI Receptionist handles inbound enquiries and appointment requests. Advanced Cloud PBX combines conversational voice, Pakistani SIP telephony, IVR, call recording, human handover and wCRM integration. SRLINES also builds branded Shopify mobile apps, custom software and business integrations.
 
 | Profile | Owner checklist |
 | --- | --- |
@@ -21,4 +21,4 @@ SRLINES SOFTWARE HOUSE (SMC-PRIVATE) LIMITED is a business communication and aut
 | TikTok | Confirm the official handle, business website link and contact details before featuring the demo. |
 | Legitimate directories | Claim or correct existing listings. Use the headquarters address and standard public contact details consistently. |
 
-Canonical company information is in [site_identity.py](../site_identity.py). Use the official UAN **+92 311 110 1966** and address **Umer Town, Sadiqabad, District Rahim Yar Khan, Punjab, Pakistan 64350**. Identify Meta status using current credentials and describe PTA status as IP whitelisting. Link to [SRLINES credentials](https://srlines.net/credentials.html) and the [flagship platform](https://srlines.net/products/srlines-pbx.html).
+Canonical company information is in [site_identity.py](../site_identity.py). Use the official UAN **+92 311 110 1966** and address **Umer Town, Sadiqabad, District Rahim Yar Khan, Punjab, Pakistan 64350**. Identify Meta status using current credentials and describe PTA status as IP whitelisting. Link to [SRLINES credentials](https://srlines.net/credentials.html) and the [flagship receptionist](https://srlines.net/ai-receptionist-pakistan.html).

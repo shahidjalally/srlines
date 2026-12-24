@@ -17,8 +17,9 @@ AGENTIC_DESCRIPTION = (
     "for Shopify merchants in Pakistan. It helps shoppers browse products, place and track "
     "orders, and get help through an AI sales assistant."
 )
-FLAGSHIP = "SRLINES AI Calling Agent & AI-Enabled PBX"
-DESCRIPTION = "SRLINES provides AI calling agents, AI-enabled business telephony and wCRM integration for businesses in Pakistan."
+FLAGSHIP = "SRLINES AI Receptionist"
+PBX_NAME = "SRLINES AI Calling Agent & AI-Enabled PBX"
+DESCRIPTION = "SRLINES provides inbound AI telephone receptionists, AI calling agents, AI-enabled business telephony and wCRM integration for businesses in Pakistan."
 SOCIALS = [
     "https://www.linkedin.com/company/srlines-software-house-smc-pvt-limited",
     "https://www.facebook.com/srlinessoftwarehouse",
@@ -51,7 +52,7 @@ def company_graph():
                  for label, value in [("UCIN", "0226235"), ("PSEB IT Company", "Z-25-22334/26"),
                                       ("PSEB Call Center/BPO", "C05/PSEB/2026/8766")]
              ],
-             knowsAbout=["AI Calling Agents", "AI-enabled PBX", "SIP telephony", "CRM integration"],
+             knowsAbout=["AI receptionist", "AI Calling Agents", "AI-enabled PBX", "SIP telephony", "CRM integration"],
              subjectOf=ref("/products/index.html#webpage")),
         node("ContactPoint", "/#contact", contactType="sales", telephone=PHONE, email=EMAIL),
         node("WebSite", "/#website", name="SRLINES", alternateName="SRLINES Software House",
@@ -60,7 +61,7 @@ def company_graph():
              itemListElement=[
                  {"@type": "ListItem", "position": i, "item": ref(path)}
                  for i, path in enumerate((
-                     PBX + "#software", AGENTIC_COMMERCE + "#software", "/products/wcrm.html#software",
+                     "/ai-receptionist-pakistan.html#service", PBX + "#software", AGENTIC_COMMERCE + "#software", "/products/wcrm.html#software",
                      "/products/shopify-mobile-app.html#software",
                  ), 1)
              ]),
@@ -72,7 +73,7 @@ def page_schema(path, title, description, crumb=None, *, entities=(), faqs=(), a
     page = node(kind, path + "#webpage", name=title, url=DOMAIN + path,
                 description=description, isPartOf=ref("/#website"),
                 publisher=ref("/#organization"), inLanguage="en",
-                about=about or ref(PBX + "#software" if path == "/" else "/#organization"))
+                about=about or ref("/ai-receptionist-pakistan.html#service" if path == "/" else "/#organization"))
     graph = company_graph() + [page, *entities, *media]
     if path in {"/", "/products/index.html"}:
         graph.append(agentic_commerce_entity())

@@ -15,7 +15,7 @@ from structured_data import objects, schema_issues
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from site_identity import DOMAIN, PBX, PHONE, company_graph  # noqa: E402
-from voice_content import LANDINGS, PRICING, VIDEO_EMBED, VIDEO_UPLOAD_DATE  # noqa: E402
+from voice_content import LANDINGS, PRICING, RECEPTION, VIDEO_EMBED, VIDEO_UPLOAD_DATE  # noqa: E402
 
 OBSOLETE = re.compile(r"(?<!\d)(?:(?:\+?92|0092)[\s().-]*|0)311[\s().-]*110[\s().-]*1996(?!\d)")
 
@@ -91,6 +91,39 @@ def sitemap_urls(file):
     return [entry.text for entry in ET.parse(file).findall("{*}url/{*}loc")]
 
 
+def validate_pricing(html, graph):
+    """Check published cells and offers against independent commercial fixtures."""
+    tables = re.findall(r'<table\b.*?</table>', html, re.S)
+    catalogs = [item for item in graph if item["@type"] == "OfferCatalog"]
+    assert len(tables) == len(catalogs) == 2
+    assert "Zong" not in tables[0] and "Zong" in tables[1]
+    assert "Standard setup and SRLINES inbound airtime cost PKR 0" in html
+    assert "Combined Cloud PBX implementation and setup:</strong> PKR 12,000" in html
+    names = ["Starter", "Essential", "Growth", "Business", "Scale"]
+    minutes = [200, 400, 750, 1400, 2500]
+    for table, catalog, service_path, totals, airtime in [
+        (tables[0], catalogs[0], RECEPTION, [2160, 3920, 6600, 10920, 17000], 0),
+        (tables[1], catalogs[1], PBX, [5525, 7185, 9690, 13685, 19215], 3465),
+    ]:
+        rows = re.findall(r'<tr id="([^"]+)">(.*?)</tr>', table, re.S)
+        offers = catalog["itemListElement"]
+        assert len(rows) == len(offers) == 5
+        for i, ((slug, row), offer) in enumerate(zip(rows, offers)):
+            rate = (6 if airtime else 6.5) - i
+            ai = minutes[i] * 430 // 100
+            fee = int(minutes[i] * rate)
+            assert ai + fee + airtime == totals[i]
+            cells = re.findall(r'<t[hd][^>]*>([^<]*)', row.replace('<strong>', ''))
+            expected = [names[i], f"{minutes[i]:,}"] + (["3,465"] if airtime else [])
+            assert cells == expected + [f"{ai:,}", f"{rate:.2f}", f"{fee:,}", f"{totals[i]:,}"], cells
+            assert offer["url"] == offer["@id"] == DOMAIN + PRICING + "#" + slug
+            assert offer["itemOffered"]["@id"] == DOMAIN + service_path + "#service"
+            spec = offer["priceSpecification"]
+            assert offer["price"] == spec["price"] == totals[i]
+            assert offer["priceCurrency"] == spec["priceCurrency"] == "PKR"
+            assert spec["referenceQuantity"] == {"@type": "QuantitativeValue", "value": 30, "unitCode": "DAY"}
+
+
 def main():
     failures = []
     pages = {}
@@ -129,6 +162,8 @@ def main():
             payload = json.loads(page.schema[0])
             assert payload["@context"] == "https://schema.org"
             graph = payload["@graph"]
+            if url == DOMAIN + PRICING:
+                validate_pricing(raw, graph)
             ids = [node["@id"] for node in graph if "@id" in node]
             assert len(ids) == len(set(ids))
             assert graph[:4] == company_graph()
