@@ -92,3 +92,58 @@ footer .brand-light img{width:100%;height:auto}
   }
   .pbx-plan-table tbody td:last-child {background: #f0f5fa; color: #193354}
 }
+
+/* Buying guides, sample conversations and volume estimate */
+.nav-panel {max-height: calc(100dvh - 110px); overflow-y: auto}
+.conversation {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: white;
+  border: 1px solid #d1dfed;
+  border-radius: 24px;
+  box-shadow: 0 18px 56px #14407114;
+}
+.conversation p, .page-hero .conversation p {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #142c4a;
+  background: #eff4fa;
+  padding: 1rem;
+  border-radius: 14px 14px 14px 2px;
+  margin: 1rem 8% 1rem 0;
+}
+.conversation p:nth-of-type(2) {
+  color: white;
+  background: #104eb3;
+  margin: 1rem 0 1rem 8%;
+  border-radius: 14px 14px 2px 14px;
+}
+.conversation b {display:block; font-size:.85rem; margin-bottom:.3rem}
+.conversation a, #estimate a, .voice-actions a:not(.button) {color:#104eb3; font-weight:700; text-decoration:underline}
+.conversation summary {padding:.8rem 0; cursor:pointer; font-weight:bold}
+#estimate [hidden] {display:none}
+#estimate form {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr)); gap:1rem; align-items:end}
+#estimate input {display:block; margin-top:.5rem; width:100%; font:inherit; padding:.7rem; background:white; color:#102443; border:1px solid #687e96; border-radius:.5rem}
+#estimate [role=status] {margin-top:1rem; font-weight:600}
+#estimate, .pbx-plan-table tr, #contact-form {scroll-margin-top:7rem}
+@media (prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+}
+
+.customers {background:#f1f6fc; color:#102443}
+.customers h1,.customers h2 {margin:.6rem 0; letter-spacing:-.035em}
+.customers h1 {font-size:clamp(2.25rem,5vw,4rem)}
+.customers > p {max-width:68ch; color:#38506c}
+.brands {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; margin:2rem 0}
+.brands > * {display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:7rem; padding:1rem; border:1px solid #d5e2ef; border-radius:14px; background:white; overflow-wrap:anywhere}
+.brands h2,.brands > a {font-size:1.12rem; font-weight:750; line-height:1.35}
+.brands a {color:#12305a; flex-direction:row; align-items:center; gap:.4rem}
+.brands img {object-fit:contain; max-width:100%}
+.brands a span,.directory-link,.customer-link a,.plan-choice a {color:#114eab; font-weight:700}
+.brands a:hover,.directory-link,.customer-link a,.plan-choice a {text-decoration:underline; text-underline-offset:.2em}
+.brands small {color:#465e78}
+.customer-link {padding:1.6rem 5%; text-align:center; background:#f1f6fc}
+.customers a:focus-visible,.customer-link a:focus-visible {outline:3px solid #1555af; outline-offset:4px}
+@media(max-width:1000px){.brands {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.brands {grid-template-columns:1fr; gap:.65rem}.brands > * {min-height:3.5rem}}
+.dark .eyebrow {color:#9bdcff}

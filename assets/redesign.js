@@ -91,6 +91,7 @@
     const params = new URLSearchParams(location.search);
     if (interest && !interest.value && params.get('service') === 'ai-receptionist') {
       interest.value = 'Inbound-only AI Receptionist';
+      if (params.get('intent') === 'demo') form.querySelector('[data-enquiry-heading]').textContent = 'Request a live AI Receptionist demo';
     }
     if (form && params.get('service') === 'srlines-pbx') {
       if (interest && !interest.value) interest.value = 'SRLINES PBX';
@@ -105,4 +106,50 @@
       }
     });
   }
+})();
+
+(() => {
+  // Fixed event names only. No input values, phone numbers or query strings.
+  function measure(name) {
+    if (typeof window.oaiq === 'function') {
+      window.oaiq('measure', 'custom', {type: 'custom'}, {custom_event_name: name});
+    }
+  }
+  if (location.pathname === '/ai-receptionist-pakistan.html') measure('receptionist_view');
+  if (location.pathname === '/ai-pbx-pricing-pakistan.html') measure('pricing_view');
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    if (link.protocol === 'tel:') measure('call_click');
+    else if (link.search.includes('intent=demo')) measure('demo_request');
+    else if (link.hash === '#demo' || link.hostname === 'youtu.be') measure('demo_open');
+    else if (link.matches('[data-limit]')) measure('package_select');
+    else if (link.search.includes('intent=consultation')) measure('consultation_click');
+  });
+
+  const section = document.querySelector('#estimate');
+  if (!section) return;
+  const form = section.querySelector('form');
+  const output = section.querySelector('output');
+  const plans = [...section.querySelectorAll('[data-limit]')];
+  const custom = section.querySelector('[data-volume]');
+  function clearEstimate() {
+    output.textContent = '';
+    for (const link of [...plans, custom]) link.hidden = true;
+  }
+  form.addEventListener('input', clearEstimate);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    clearEstimate();
+    const {calls, duration, days, share} = form.elements;
+    const minutes = Math.ceil(calls.valueAsNumber * Math.ceil(duration.valueAsNumber)
+      * days.valueAsNumber * Math.round(share.valueAsNumber * 10) / 1000);
+    const plan = plans.find(link => Number(link.dataset.limit) >= minutes);
+    output.textContent = minutes
+      ? `Estimated usage is ${minutes.toLocaleString('en-PK')} AI minutes. ${plan ? 'See recommended plan' : 'Above Scale.'}`
+      : 'No AI minutes needed at this share.';
+    if (minutes) (plan || custom).hidden = false;
+    measure('inbound_estimate');
+  });
+  form.hidden = false;
 })();

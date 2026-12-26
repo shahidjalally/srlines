@@ -6,9 +6,12 @@
 - [AI Receptionist](https://srlines.net/ai-receptionist-pakistan.html)
 - [Inbound-only packages](https://srlines.net/ai-pbx-pricing-pakistan.html#inbound)
 - [Combined Cloud PBX with outbound calling, PKR 12,000 setup](https://srlines.net/ai-pbx-pricing-pakistan.html#plans)
+- [Receptionist setup and support](https://srlines.net/receptionist-guide.html)
+- [Compare calling options](https://srlines.net/compare-business-calling.html)
 - [Pricing FAQs](https://srlines.net/ai-pbx-pricing-pakistan.html#faq)
 - [Service terms](https://srlines.net/ai-pbx-pricing-pakistan.html#service-terms)
 - [Restaurants](https://srlines.net/industries/restaurant-ai-calling.html) · [Healthcare](https://srlines.net/industries/hospital-ai-calling.html) · [Schools](https://srlines.net/industries/school-ai-calling.html)
+- [SRLINES customers](https://srlines.net/customers.html)
 - [Credentials](https://srlines.net/credentials.html)
 - [Package breakdown and limitations](https://srlines.net/llms-full.txt)
 

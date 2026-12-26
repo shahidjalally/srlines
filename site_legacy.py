@@ -117,7 +117,7 @@ def complete_public_site(root, write):
     write("ai-sitemap.xml", sitemap(["/", PBX, AGENTIC_COMMERCE, *LANDINGS, PRICING, "/" + JHELUM, "/" + ECOMMERCE]))
     write("product-sitemap.xml", sitemap(path for path in public if path in LANDINGS or path == PRICING or
                                         path.startswith("/products/")))
-    entities = ["/", "/about.html", "/contact.html", "/credentials.html", RECEPTION, PRICING, PBX, AGENTIC_COMMERCE]
+    entities = ["/", "/customers.html", "/about.html", "/contact.html", "/credentials.html", RECEPTION, PRICING, PBX, AGENTIC_COMMERCE]
     for name in ("entity-sitemap.xml", "llm-sitemap.xml"):
         write(name, sitemap(entities))
     write("robots.txt", f"""# Search and training crawlers have separate purposes.
@@ -135,9 +135,12 @@ Sitemap: {DOMAIN}/sitemap.xml
 - [AI Receptionist]({DOMAIN}{RECEPTION})
 - [Inbound-only packages]({DOMAIN}{PRICING}#inbound)
 - [Combined Cloud PBX with outbound calling, PKR {PBX_SETUP_PKR:,} setup]({DOMAIN}{PRICING}#plans)
+- [Receptionist setup and support]({DOMAIN}/receptionist-guide.html)
+- [Compare calling options]({DOMAIN}/compare-business-calling.html)
 - [Pricing FAQs]({DOMAIN}{PRICING}#faq)
 - [Service terms]({DOMAIN}{PRICING}#service-terms)
 - [Restaurants]({DOMAIN}{RESTAURANT}) · [Healthcare]({DOMAIN}{HOSPITAL}) · [Schools]({DOMAIN}{SCHOOL})
+- [SRLINES customers]({DOMAIN}/customers.html)
 - [Credentials]({DOMAIN}/credentials.html)
 - [Package breakdown and limitations]({DOMAIN}/llms-full.txt)
 
