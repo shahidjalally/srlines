@@ -23,3 +23,9 @@ Keep the signed release and substantiation outside this publicly served reposito
 ## Release and rollback
 
 Review the generated pages alongside their generators. After authorised merge follow [Pages deployment](../pages-deployment.md). Test new routes, phone, pricing, menu, form delivery using an approved test account, video and crawler files on the custom domain. Verify live analytics consent and events without customer data. To roll back, revert the merged PR through a reviewed revert PR, confirm Pages rebuilt and repeat checks on the original routes. No migrations or DNS changes.
+
+## Customer directory
+
+The [desktop directory](directory-1440.webp), [mobile directory](directory-390.webp), [homepage customer section](references-1440.webp) and [mobile customer section](references-390.webp) use the same public records in customers.py. This directory identifies general customers. Product relationships, quotations, ratings and brand assets have separate publication controls. Keep all unreleased information outside this repository, including assets that the renderer would skip. Never put raw feedback, permission forms, contract details or unapproved values in a public record.
+
+Run `python tests/customers_test.py` after generation. The browser suite now checks six widths from 320 to 1440 and the directory's tab order. The validation workflow runs on pull requests with read-only contents access and no deployment job. Before release check the directory links and card layout, the unchanged price tables and the existing deployment checklist.

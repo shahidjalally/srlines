@@ -11,6 +11,7 @@
 - [Pricing FAQs](https://srlines.net/ai-pbx-pricing-pakistan.html#faq)
 - [Service terms](https://srlines.net/ai-pbx-pricing-pakistan.html#service-terms)
 - [Restaurants](https://srlines.net/industries/restaurant-ai-calling.html) · [Healthcare](https://srlines.net/industries/hospital-ai-calling.html) · [Schools](https://srlines.net/industries/school-ai-calling.html)
+- [SRLINES customers](https://srlines.net/customers.html)
 - [Credentials](https://srlines.net/credentials.html)
 - [Package breakdown and limitations](https://srlines.net/llms-full.txt)
 

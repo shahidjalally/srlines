@@ -129,3 +129,21 @@ footer .brand-light img{width:100%;height:auto}
 @media (prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
 }
+
+.customers {background:#f1f6fc; color:#102443}
+.customers h1,.customers h2 {margin:.6rem 0; letter-spacing:-.035em}
+.customers h1 {font-size:clamp(2.25rem,5vw,4rem)}
+.customers > p {max-width:68ch; color:#38506c}
+.brands {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; margin:2rem 0}
+.brands > * {display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:7rem; padding:1rem; border:1px solid #d5e2ef; border-radius:14px; background:white; overflow-wrap:anywhere}
+.brands h2,.brands > a {font-size:1.12rem; font-weight:750; line-height:1.35}
+.brands a {color:#12305a; flex-direction:row; align-items:center; gap:.4rem}
+.brands img {object-fit:contain; max-width:100%}
+.brands a span,.directory-link,.customer-link a,.plan-choice a {color:#114eab; font-weight:700}
+.brands a:hover,.directory-link,.customer-link a,.plan-choice a {text-decoration:underline; text-underline-offset:.2em}
+.brands small {color:#465e78}
+.customer-link {padding:1.6rem 5%; text-align:center; background:#f1f6fc}
+.customers a:focus-visible,.customer-link a:focus-visible {outline:3px solid #1555af; outline-offset:4px}
+@media(max-width:1000px){.brands {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.brands {grid-template-columns:1fr; gap:.65rem}.brands > * {min-height:3.5rem}}
+.dark .eyebrow {color:#9bdcff}

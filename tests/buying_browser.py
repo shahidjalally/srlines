@@ -18,7 +18,7 @@ def local_only(route):
 def exercise(page, width):
     page.set_viewport_size({"width": width, "height": 900})
     page.goto("https://local.test/")
-    if width == 390:
+    if width < 900:
         page.click(".menu-toggle")
         page.click('.mobile-drawer summary:text("Industries")')
         assert page.locator('.mobile-drawer a:text("Diagnostic labs")').is_visible()
@@ -41,12 +41,20 @@ def exercise(page, width):
     page.fill("[name=share]", "0")
     page.click("#estimate button")
     assert not page.locator("#estimate a:visible").count()
-    for path in ["", "ai-pbx-pricing-pakistan.html", "receptionist-guide.html",
+    for path in ["", "customers.html", "contact.html", "ai-pbx-pricing-pakistan.html", "receptionist-guide.html",
                  "compare-business-calling.html", "industries/diagnostic-labs.html",
                  "industries/small-business.html", "ai-receptionist-pakistan.html",
                  "products/srlines-pbx.html"]:
         page.goto("https://local.test/" + path)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), path
+    page.goto("https://local.test/customers.html")
+    links = page.locator(".brands a")
+    assert links.count() == 8
+    links.first.focus()
+    for index in range(8):
+        assert links.nth(index).evaluate("el => el === document.activeElement")
+        assert links.nth(index).inner_text().strip(" →")
+        page.keyboard.press("Tab")
     print(width, "OK")
 
 
@@ -55,6 +63,6 @@ if __name__ == "__main__":
         browser = playwright.chromium.launch(executable_path=which("chromium"))
         page = browser.new_page(reduced_motion="reduce")
         page.route("**/*", local_only)
-        for width in (390, 1440):
+        for width in (320, 360, 390, 768, 1024, 1440):
             exercise(page, width)
         browser.close()
