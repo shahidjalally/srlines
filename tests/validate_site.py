@@ -139,6 +139,8 @@ def main():
         raw = file.read_text(encoding="utf-8")
         page = PageParser()
         page.feed(raw)
+        if parts[0] != "meet-our-partners":
+            assert all(number == PHONE[1:] for number in re.findall(r"wa\.me/(\d+)", raw)), file
         if OBSOLETE.search(raw):
             failures.append(f"Obsolete UAN: {file}")
         if "noindex" in page.meta.get("robots", ""):

@@ -135,6 +135,8 @@ Sitemap: {DOMAIN}/sitemap.xml
 - [AI Receptionist]({DOMAIN}{RECEPTION})
 - [Inbound-only packages]({DOMAIN}{PRICING}#inbound)
 - [Combined Cloud PBX with outbound calling, PKR {PBX_SETUP_PKR:,} setup]({DOMAIN}{PRICING}#plans)
+- [Receptionist setup and support]({DOMAIN}/receptionist-guide.html)
+- [Compare calling options]({DOMAIN}/compare-business-calling.html)
 - [Pricing FAQs]({DOMAIN}{PRICING}#faq)
 - [Service terms]({DOMAIN}{PRICING}#service-terms)
 - [Restaurants]({DOMAIN}{RESTAURANT}) · [Healthcare]({DOMAIN}{HOSPITAL}) · [Schools]({DOMAIN}{SCHOOL})
