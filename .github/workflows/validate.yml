@@ -1,5 +1,8 @@
 name: Validate static website
-on: pull_request
+on:
+  pull_request:
+  push:
+    branches: [feat/commercial-website-transformation]
 permissions:
   contents: read
 jobs:
